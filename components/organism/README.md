@@ -8,34 +8,26 @@ Leave the next developer or AI agent a clear starting point. Keep decisions and 
 
 ## Start here
 
-Requires Node.js 26+ and npm. From your project directory, preview the setup.
+On Windows and Linux, all you need is **Node.js 26 or newer**. Choose a version on [GitHub Releases](https://github.com/darksleep1983/living-software-organism/releases) and download **Source code (zip)**. Extract the archive or clone the repository.
+
+Open a terminal in the folder containing `AGENTS.md`. Replace `YOUR_PROJECT_PATH` with the path to your existing project. Quote paths that contain spaces. The first command only previews the changes.
 
 ```sh
-npm install living-software-organism
-npx lso init --dry-run
+node components/organism/cli.js init YOUR_PROJECT_PATH --dry-run
 ```
 
-Review the plan before creating any files.
+If the plan looks right, create the files and check the result.
 
 ```sh
-npx lso init --yes
-npx lso doctor
+node components/organism/cli.js init YOUR_PROJECT_PATH --yes
+node components/organism/cli.js doctor YOUR_PROJECT_PATH
 ```
 
-This guide covers the prerelease `0.1.0-rc.6`. An unpinned npm install uses the registry default, which may differ.
+Fill in the project description and record where you left off. The `doctor` command checks that your records agree. Run your application tests separately.
 
-For example, record that offline search works with a populated index and that the empty-index case still needs a test. You or your agent write that handoff. The next agent can start with the missing test.
+[Install the CLI from a GitHub archive](https://github.com/darksleep1983/living-software-organism/blob/main/docs/getting-started.md)
 
-For everyday use, you only need to understand four ideas:
-
-- **Project identity**: what the project is and what rules apply.
-- **Current state**: what is true now and what work is active.
-- **Health**: whether project-owned declarations agree with fresh evidence.
-- **Recovery evidence**: what is actually verified about the declared project substrate.
-
-LSO does not become the owner of those facts. The consuming project remains authoritative.
-
-**Scope:** STABLE/PASS does not establish application behavior. Test actual scenarios and recovery separately; record what was not run.
+For example, record that offline search works with a populated index and that the empty-index case still needs a test. The next agent can start with that test.
 
 ## Minimal continuity
 
@@ -56,11 +48,11 @@ Tasks/Reports are available for durable work records. LSO itself does not requir
 Useful first commands:
 
 ```sh
-npx lso doctor
-npx lso status
-npx lso context --json
-npx lso recover plan
-npx lso recover rehearse
+node components/organism/cli.js doctor YOUR_PROJECT_PATH
+node components/organism/cli.js status YOUR_PROJECT_PATH
+node components/organism/cli.js context YOUR_PROJECT_PATH --json
+node components/organism/cli.js recover plan YOUR_PROJECT_PATH
+node components/organism/cli.js recover rehearse YOUR_PROJECT_PATH
 ```
 
 The CLI is read-only by default. `init` creates only the explicitly shown bootstrap paths after confirmation. Recovery rehearsal writes isolated evidence under the configured runtime and never authorizes live restore.

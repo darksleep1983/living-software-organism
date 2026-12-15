@@ -8,21 +8,24 @@ LSO помогает передать работу следующему разр
 
 ## Первые шаги
 
-Для работы нужны Node.js 26 или новее и npm. В каталоге проекта установите пакет и посмотрите план инициализации.
+Для Windows и Linux достаточно **Node.js 26 или новее**. На странице [GitHub Releases](https://github.com/darksleep1983/living-software-organism/releases) откройте нужный выпуск и скачайте **Source code (zip)**. Распакуйте архив или клонируйте репозиторий.
+
+Откройте терминал в папке с `AGENTS.md`. Замените `YOUR_PROJECT_PATH` на путь к своему проекту. Если в пути есть пробелы, заключите его в кавычки. Первая команда только показывает план изменений.
 
 ```sh
-npm install living-software-organism
-npx lso init --dry-run
+node components/organism/cli.js init YOUR_PROJECT_PATH --dry-run
 ```
 
 Если план подходит, создайте файлы и проверьте результат.
 
 ```sh
-npx lso init --yes
-npx lso doctor
+node components/organism/cli.js init YOUR_PROJECT_PATH --yes
+node components/organism/cli.js doctor YOUR_PROJECT_PATH
 ```
 
-Это описание относится к предварительной версии `0.1.0-rc.6`. Команда установки без номера версии берёт из npm текущую версию по умолчанию.
+Заполните описание проекта и укажите, на чём остановились. Команда `doctor` проверяет согласованность записей. Само приложение нужно тестировать отдельно.
+
+[Как установить CLI из архива GitHub](https://github.com/darksleep1983/living-software-organism/blob/main/docs/getting-started.ru.md)
 
 ## Что оставить следующему агенту
 
@@ -42,11 +45,11 @@ npx lso doctor
 
 | Команда | Что покажет |
 | --- | --- |
-| `npx lso status` | Текущее состояние проекта |
-| `npx lso doctor` | Результаты проверки согласованности записей |
-| `npx lso context --json` | Где искать сведения о проекте |
-| `npx lso recover plan` | Какие материалы для восстановления доступны и чего не хватает |
-| `npx lso recover rehearse` | Результат проверки этих материалов в изолированном каталоге |
+| `node components/organism/cli.js status YOUR_PROJECT_PATH` | Текущее состояние проекта |
+| `node components/organism/cli.js doctor YOUR_PROJECT_PATH` | Результаты проверки согласованности записей |
+| `node components/organism/cli.js context YOUR_PROJECT_PATH --json` | Где искать сведения о проекте |
+| `node components/organism/cli.js recover plan YOUR_PROJECT_PATH` | Какие материалы для восстановления доступны и чего не хватает |
+| `node components/organism/cli.js recover rehearse YOUR_PROJECT_PATH` | Результат проверки этих материалов в изолированном каталоге |
 
 При обычной диагностике LSO читает записи проекта. Команда `init --yes` создаёт файлы по плану, а проверка восстановления записывает результаты в настроенный рабочий каталог. Статус `STABLE` не гарантирует, что приложение работает и его можно полностью восстановить на другой машине.
 

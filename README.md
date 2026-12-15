@@ -24,23 +24,24 @@ You choose what to record. LSO doesn't read your chats or update the handoff aut
 
 ## Try it in your project
 
-You'll need Node.js 26+ and npm. From your project directory, install the published package and preview the files it would create.
+On Windows and Linux, all you need is **Node.js 26 or newer**. Choose a version on [GitHub Releases](https://github.com/darksleep1983/living-software-organism/releases) and download **Source code (zip)**. Extract the archive or clone the repository.
+
+Open a terminal in the folder containing `AGENTS.md`. Replace `YOUR_PROJECT_PATH` with the path to your existing project. Quote paths that contain spaces. The first command only previews the changes.
 
 ```sh
-npm install living-software-organism
-npx lso init --dry-run
+node components/organism/cli.js init YOUR_PROJECT_PATH --dry-run
 ```
 
-Review the plan. If it looks right, create the files and run the first check.
+If the plan looks right, create the files and check the result.
 
 ```sh
-npx lso init --yes
-npx lso doctor
+node components/organism/cli.js init YOUR_PROJECT_PATH --yes
+node components/organism/cli.js doctor YOUR_PROJECT_PATH
 ```
 
-Edit the generated project description and status to reflect your work. Run `npx lso status` for a summary. A healthy result means the project records agree. Run your application tests separately.
+Fill in the project description and record where you left off. The `doctor` command checks that your records agree. Run your application tests separately.
 
-**Working from this repository?** The source candidate is `0.1.0-rc.6`. The registry may serve a different version. The demo below runs directly from this checkout.
+[Install the CLI from a GitHub archive](docs/getting-started.md)
 
 ## Explore a workspace
 
@@ -79,33 +80,22 @@ The [Workspace preview](components/organism/docs/workspace.md) also flags overla
 | What rules apply here? | `AGENTS.md` |
 | What are we building and what must stay true? | `.project-corpus/state/PROJECT.md` |
 | What did we check and what's next? | `.project-corpus/state/STATUS.md` |
-| Where should an agent start reading? | `npx lso context --json` |
-| Do the project records agree? | `npx lso doctor` |
-| Which recovery inputs are missing? | `npx lso recover plan` |
+| Where should an agent start reading? | `node components/organism/cli.js context YOUR_PROJECT_PATH --json` |
+| Do the project records agree? | `node components/organism/cli.js doctor YOUR_PROJECT_PATH` |
+| Which recovery inputs are missing? | `node components/organism/cli.js recover plan YOUR_PROJECT_PATH` |
 
 For longer work, keep task descriptions and verification reports when the project calls for them. The [agent workflow](docs/productization.md) covers the policy and configuration files.
 
 ## Checks and limits
 
-`npx lso recover rehearse` checks the declared recovery inputs in isolation. It leaves the live project in place. A successful rehearsal covers only the declared inputs.
+`node components/organism/cli.js recover rehearse YOUR_PROJECT_PATH` checks the declared recovery inputs in isolation. It leaves the live project in place. A successful rehearsal covers only the declared inputs.
 
 LSO doesn't run a background service, repair code on its own, switch providers or publish anything. The explicit `lso origin verify` command contacts the configured Git origin. See [safety](components/organism/docs/safety.md) and [recovery](components/organism/docs/recovery.md).
 
 <details>
 <summary><strong>Build the candidate and run repository checks</strong></summary>
 
-From the repository root, build a local package.
-
-```sh
-npm pack ./components/organism --pack-destination .
-```
-
-In a separate test project, replace the example path with the path to the archive.
-
-```sh
-npm install --no-save /absolute/path/to/living-software-organism-0.1.0-rc.6.tgz
-npx lso init --dry-run
-```
+See the [quick start](docs/getting-started.md) for a verified local tarball installation.
 
 Run the following checks at the repository root. The full suite includes Python tests for Project Corpus.
 

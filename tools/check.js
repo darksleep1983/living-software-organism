@@ -32,6 +32,7 @@ assert(corpusPackage.includes('version = "2.2.0"'), 'CORPUS_RUNTIME_VERSION');
 
 const rootPackage = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 assert.equal(rootPackage.license, 'MIT');
+assert.equal(rootPackage.private, true);
 assert(fs.existsSync(path.join(root, 'LICENSE')), 'ROOT_MIT_LICENSE_MISSING');
 assert.equal(rootPackage.scripts.test, 'node tools/verify.js');
 assert.equal(rootPackage.scripts.check, 'node tools/check.js');
@@ -39,11 +40,24 @@ assert(rootPackage.scripts.demo && rootPackage.scripts['pack:organism']);
 
 const organismPackage = JSON.parse(fs.readFileSync(path.join(organism, 'package.json'), 'utf8'));
 assert.equal(organismPackage.name, 'living-software-organism');
-assert.equal(organismPackage.version, '0.1.0-rc.6');
-assert.equal(organismPackage.private, undefined);
+assert.equal(organismPackage.version, '0.1.0-rc.7');
+assert.equal(organismPackage.private, true);
 assert.equal(organismPackage.bin.lso, 'cli.js');
 assert.equal(organismPackage.license, 'MIT');
 assert(fs.existsSync(path.join(organism, 'LICENSE')), 'ORGANISM_MIT_LICENSE_MISSING');
+
+// Keep user-facing setup instructions aligned with the two offline install paths.
+for (const suffix of ['.md', '.ru.md']) {
+  for (const page of ['README', 'components/organism/README', 'docs/getting-started', 'docs/productization']) {
+    const guide = fs.readFileSync(path.join(root, page + suffix), 'utf8');
+    assert(guide.includes('node components/organism/cli.js init YOUR_PROJECT_PATH --dry-run'), page + suffix);
+    assert(!/\bnpm\s+(?:i|install|add)\b[^\n]*\sliving-software-organism(?:@|\s|$)/i.test(guide), 'REGISTRY_INSTALL_IN_GUIDE');
+    if (page === 'docs/getting-started') {
+      assert(guide.includes('SHA256SUMS') && guide.includes('npm install --offline'), 'OFFLINE_INSTALL_GUIDE');
+      assert(guide.includes(organismPackage.name + '-' + organismPackage.version + '.tgz'), 'RELEASE_FILENAME');
+    }
+  }
+}
 
 const { run: checkPrivacy } = require('./privacy');
 assert(checkPrivacy(root), 'PRIVATE_LEAK_FINDINGS');

@@ -21,6 +21,15 @@ The software project is the durable organism. AI models, providers and executors
 
 Reports and executor summaries are claims until checked against direct evidence.
 
+## Distribution for agents
+
+Download a source ZIP from GitHub Releases or clone this repository. Read the target project's own instructions before changing it.
+
+1. Check Node.js 26+ and confirm the source root and the existing target project path. Source execution needs no dependency installation.
+2. Run `node components/organism/cli.js init YOUR_PROJECT_PATH --dry-run` from the source root. Replace the placeholder with the actual path and review the proposed files.
+3. Only when initialization is authorized, repeat with `--yes` in place of `--dry-run`. Run `node components/organism/cli.js doctor YOUR_PROJECT_PATH` and report any remaining findings.
+4. For an optional offline install use the verified GitHub release archive in [the quick start](docs/getting-started.md). Keep distribution on GitHub. Run `npm test` and `npm run check` for repository changes.
+
 ## START
 
 Before substantive work:

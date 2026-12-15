@@ -24,23 +24,24 @@
 
 ## Как попробовать
 
-Понадобятся Node.js 26 или новее и npm. В каталоге своего проекта установите опубликованную версию и посмотрите, какие файлы предложит создать LSO.
+Для Windows и Linux достаточно **Node.js 26 или новее**. На странице [GitHub Releases](https://github.com/darksleep1983/living-software-organism/releases) откройте нужный выпуск и скачайте **Source code (zip)**. Распакуйте архив или клонируйте репозиторий.
+
+Откройте терминал в папке с `AGENTS.md`. Замените `YOUR_PROJECT_PATH` на путь к своему проекту. Если в пути есть пробелы, заключите его в кавычки. Первая команда только показывает план изменений.
 
 ```sh
-npm install living-software-organism
-npx lso init --dry-run
+node components/organism/cli.js init YOUR_PROJECT_PATH --dry-run
 ```
 
-Если план подходит, создайте файлы и запустите диагностику.
+Если план подходит, создайте файлы и проверьте результат.
 
 ```sh
-npx lso init --yes
-npx lso doctor
+node components/organism/cli.js init YOUR_PROJECT_PATH --yes
+node components/organism/cli.js doctor YOUR_PROJECT_PATH
 ```
 
-Заполните описание проекта и укажите, на чём остановились. Команда `npx lso status` покажет краткую сводку. Успешная диагностика подтверждает согласованность записей. Само приложение нужно тестировать отдельно.
+Заполните описание проекта и укажите, на чём остановились. Команда `doctor` проверяет согласованность записей. Само приложение нужно тестировать отдельно.
 
-**Скачали исходники?** В этом репозитории подготовлена версия `0.1.0-rc.6`. Версия в npm может отличаться. Следующий пример запускается прямо из исходников.
+[Как установить CLI из архива GitHub](docs/getting-started.ru.md)
 
 ## Что зависит от сервиса catalog?
 
@@ -79,33 +80,22 @@ node components/organism/cli.js workspace map components/organism/examples/works
 | Какие правила действуют в проекте? | `AGENTS.md` |
 | Что строим и какие ограничения нужно сохранить? | `.project-corpus/state/PROJECT.md` |
 | Что проверили и с чего продолжить? | `.project-corpus/state/STATUS.md` |
-| Какие файлы стоит прочитать агенту? | `npx lso context --json` |
-| Согласуются ли записи между собой? | `npx lso doctor` |
-| Чего не хватает для восстановления? | `npx lso recover plan` |
+| Какие файлы стоит прочитать агенту? | `node components/organism/cli.js context YOUR_PROJECT_PATH --json` |
+| Согласуются ли записи между собой? | `node components/organism/cli.js doctor YOUR_PROJECT_PATH` |
+| Чего не хватает для восстановления? | `node components/organism/cli.js recover plan YOUR_PROJECT_PATH` |
 
 Для длительной работы можно отдельно хранить задания и отчёты о проверках. Когда они нужны и как устроены настройки, описано в [руководстве по работе с агентами](docs/productization.ru.md).
 
 ## Границы проверки
 
-Команда `npx lso recover rehearse` проверяет указанные материалы для восстановления в изолированном каталоге. Рабочая копия остаётся на месте. Результат относится только к тем материалам, которые вы указали.
+Команда `node components/organism/cli.js recover rehearse YOUR_PROJECT_PATH` проверяет указанные материалы для восстановления в изолированном каталоге. Рабочая копия остаётся на месте. Результат относится только к тем материалам, которые вы указали.
 
 LSO не запускает фоновую службу, не исправляет код самостоятельно, не переключает провайдеров и ничего не публикует. Команда `lso origin verify` по явному запросу обращается к настроенному источнику Git. Подробнее о [безопасности](components/organism/docs/safety.md) и [восстановлении](components/organism/docs/recovery.md).
 
 <details>
 <summary><strong>Собрать пакет из исходников и проверить репозиторий</strong></summary>
 
-Соберите пакет в корне репозитория.
-
-```sh
-npm pack ./components/organism --pack-destination .
-```
-
-Перейдите в отдельный тестовый проект и подставьте путь к полученному архиву.
-
-```sh
-npm install --no-save /absolute/path/to/living-software-organism-0.1.0-rc.6.tgz
-npx lso init --dry-run
-```
+Локальная установка из проверенного архива описана в [быстром старте](docs/getting-started.ru.md).
 
 Проверки запускаются из корня репозитория. В полный набор входят тесты Project Corpus на Python.
 

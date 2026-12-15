@@ -69,7 +69,7 @@ A read-only CLI projection over an explicit manifest connects logical project, t
 
 ## Version boundaries
 
-- Source candidate: `living-software-organism@0.1.0-rc.6` (publication is separate)
+- Source candidate: `living-software-organism@0.1.0-rc.7` (publication is separate)
 - Accepted LSO architecture: v0.1-v0.7
 - Experimental Organ Systems: unversioned
 - Project Corpus: Protocol 2.0

@@ -1,6 +1,7 @@
 {
   "name": "living-software-organism",
-  "version": "0.1.0-rc.6",
+  "version": "0.1.0-rc.7",
+  "private": true,
   "description": "Give your software projects a memory of their own. Keep context, track dependencies and pick up where you left off across AI agents and sessions.",
   "license": "MIT",
   "main": "src/index.js",
