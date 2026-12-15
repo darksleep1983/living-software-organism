@@ -22,6 +22,8 @@ LSO consumes normalized project evidence through an explicit adapter and derives
 
 LSO never owns PROJECT, STATUS, policy, Tasks, Reports, source code or Owner decisions.
 
+The stable Node.js implementation lives in `components/organism/src/`. Experimental organ systems and the workspace preview are isolated under `components/organism/experimental/` and exposed only through the explicit `lso.experimental` namespace or the experimental workspace CLI commands. Stable modules do not import experimental code. The CLI entrypoint `cli.js` is a thin composition root; argument handling, command handlers, output formatting and filesystem operations live in small modules under `components/organism/lib/cli/`, which are not part of the programmatic API.
+
 ## Everyday continuity versus durable work records
 
 The smallest human-facing continuity is:
@@ -63,7 +65,7 @@ These names remain in stable APIs where already public. The CLI and first-contac
 2. **LSO with another adapter**: health/recovery contracts over another explicit project-owned substrate.
 3. **Project Corpus + LSO**: the bundled complete stack.
 
-## Workspace preview
+## Workspace preview (experimental, unversioned)
 
 A read-only CLI projection over an explicit manifest connects logical project, tool and service IDs. Cross-host links are declarations. Only the manifest is read. No remote authority, runtime health, locking or recovery evidence is inferred from it. This optional view adds no required Project Corpus files and does not change stable LSO contracts. See the [workspace guide](../components/organism/docs/workspace.md).
 

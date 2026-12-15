@@ -20,7 +20,7 @@ project-owned identity, policy, state, and evidence
 
 The current development baseline is Node.js 26 or newer, CommonJS, and no third-party runtime dependencies. LSO has no server, daemon, network requirement, database, or generic subprocess facility. A caller explicitly creates a context from an absolute root, a project identifier, a project-relative runtime path (default `.lso-runtime`), and an adapter implementing `read(ctx)`. The Project Corpus adapter is one reference implementation; the core contract does not require it.
 
-The API is organized by responsibility: `homeostasis`, `repair`, `capabilities`, `immune`, `metabolism`, `history`, `recovery`, and `experimental`. Repair and capability namespaces describe or validate contracts only; they contain no execution or dispatch API. `repair.verify(ctx, contract)` may issue an `ACCEPTED` or `REJECTED` evidence receipt from fresh derived Homeostasis; this is not supervisor approval and does not execute a repair. The reference adapter is created with `projectCorpusAdapter()` and supplied as the `adapter` field to `createContext(...)`. See [the API guide](api.md) for exact exports.
+The API is organized by responsibility: stable `homeostasis`, `repair`, `capabilities`, `immune`, `metabolism`, `history`, and `recovery` live in `src/`. The unversioned `experimental` namespace lives separately in `experimental/` and is re-exported only by `src/index.js`; stable modules never import it. The CLI entrypoint is a thin wrapper over `lib/cli/` modules for arguments, commands, output and filesystem operations. These internal module paths are not part of the public API. Repair and capability namespaces describe or validate contracts only; they contain no execution or dispatch API. `repair.verify(ctx, contract)` may issue an `ACCEPTED` or `REJECTED` evidence receipt from fresh derived Homeostasis; this is not supervisor approval and does not execute a repair. The reference adapter is created with `projectCorpusAdapter()` and supplied as the `adapter` field to `createContext(...)`. See [the API guide](api.md) for exact exports.
 
 ## Accepted contracts v0.1–v0.7
 
@@ -36,7 +36,7 @@ These are the accepted local reference contracts, not a claim of a stable produc
 
 ## Experimental systems
 
-Recovery Dependency Contract, Rebirth Capsule, Organ Readiness, Nervous System Tracing, Clean Organism / Autophagy, Supervision Tree, and Reproducible Phenotype remain experimental and unversioned. Their ownership and limits are described in [experimental systems](experimental.md). They do not promote the accepted architecture to v0.8. The Human System Map is orientation documentation, not an execution stage.
+Recovery Dependency Contract, Rebirth Capsule, Organ Readiness, Nervous System Tracing, Clean Organism / Autophagy, Supervision Tree, and Reproducible Phenotype remain experimental and unversioned under `experimental/`. Their ownership and limits are described in [experimental systems](experimental.md). The read-only Workspace preview (`experimental/workspace.js`, exposed only through preview CLI commands) is also experimental and unversioned. These features do not promote the accepted architecture to v0.8. The Human System Map is orientation documentation, not an execution stage.
 
 ## Persistence and authority
 

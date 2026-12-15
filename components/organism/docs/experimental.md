@@ -1,6 +1,6 @@
 # Experimental organ systems
 
-These systems are an unversioned candidate extension. Accepted LSO architecture remains v0.1–v0.7; this extraction does not promote a v0.8 contract. Each candidate describes evidence and state, not authority to execute actions.
+These systems are an unversioned candidate extension implemented under `components/organism/experimental/` and exported as `lso.experimental`. Stable modules under `src/` do not import them. Accepted LSO architecture remains v0.1–v0.7; this extraction does not promote a v0.8 contract. Each candidate describes evidence and state, not authority to execute actions. The read-only Workspace preview (`experimental/workspace.js`) is another unversioned preview available through CLI commands.
 
 - **Recovery Dependency Contract:** a project-owned declaration of source, runtime, build, platform, service, and durable-data dependencies, with required/optional distinctions and explicit unknowns.
 - **Rebirth Capsule:** binds exact declared source bytes and bounded prerequisite/probe references. Local binding does not prove durable reacquisition. The current candidate cannot prove `RECONSTRUCTIBLE` from local hashes or a base commit alone.

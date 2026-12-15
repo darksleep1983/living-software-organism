@@ -1,8 +1,8 @@
-# Workspace preview
+# Workspace preview (experimental)
 
 [По-русски](workspace.ru.md)
 
-Which features depend on a service? Can two proposed edits overlap? The optional workspace commands answer these questions from one local declaration. Existing projects need no migration. LSO never contacts the named hosts, scans their disks or locks an editor.
+Which features depend on a service? Can two proposed edits overlap? The optional workspace commands answer these questions from one local declaration. This preview is unversioned and experimental; it is implemented in `experimental/workspace.js` and is not part of the stable v0.1-v0.7 API. Existing projects need no migration. LSO never contacts the named hosts, scans their disks or locks an editor.
 
 ## Try it from the unified repository
 

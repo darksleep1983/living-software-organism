@@ -2,7 +2,7 @@
 const assert=require('assert');
 const fs=require('fs');
 const path=require('path');
-const o=require('../src/experimental');
+const o=require('../experimental');
 const recovery=require('../src/recovery');
 // Per-run disposable ownership stays under project runtime, independent
 // of TEMP/TMP and inaccessible OS temp roots.
@@ -169,7 +169,7 @@ try {
     removeLink(path.join(root,'link'));
     assert.equal(fs.readFileSync(path.join(outside,'sentinel'),'utf8'),'unchanged');
   }}
-  const code=fs.readFileSync(path.join(__dirname,'../src/experimental.js'),'utf8');
+  const code=fs.readFileSync(path.join(__dirname,'../experimental/index.js'),'utf8');
   for(const forbidden of ['child_process','setInterval(','execFile(','spawn(','rmSync(','unlinkSync(']) assert(!code.includes(forbidden));
   const schema=JSON.parse(fs.readFileSync(path.join(__dirname,'../schemas/experimental.schema.json'),'utf8'));
   assert.deepEqual(Object.keys(c).sort(),schema.required.slice().sort());

@@ -2,6 +2,8 @@
 
 Living Software Organism (LSO) keeps project-owned continuity and gives you read-only health and recovery evidence that can survive a switch between AI agents.
 
+For a concrete copy-paste tour with two independent agents, see the [five-minute walkthrough](handoff-walkthrough.md).
+
 On Windows and Linux, all you need is **Node.js 26 or newer**. Choose a version on [GitHub Releases](https://github.com/darksleep1983/living-software-organism/releases) and download **Source code (zip)**. Extract the archive or clone the repository.
 
 Open a terminal in the folder containing `AGENTS.md`. Replace `YOUR_PROJECT_PATH` with the path to your existing project. Quote paths that contain spaces. The first command only previews the changes.
@@ -95,6 +97,8 @@ node tools/verify.js
 node tools/check.js
 node components/organism/examples/productization-demo.js
 ```
+
+The full check runs the bundled Project Corpus tests with Python 3.11 or newer. `tools/verify.js` uses `PYTHON` from the environment when it is set; otherwise it tries `python3`, then `python`, and on Windows `py -3`. If no compatible interpreter is available, it prints what it tried and how to fix it.
 
 ## Version and safety boundaries
 

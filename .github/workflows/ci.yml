@@ -2,7 +2,17 @@ name: unified checks
 
 on:
   push:
+    branches:
+      - '**'
   pull_request:
+  workflow_dispatch:
+
+# One run per workflow and ref. A push to main is not cancelled so the commit
+# keeps a complete result; superseded pull-request and topic-branch runs are.
+# Tag pushes do not start a second copy of branch checks.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -57,7 +67,7 @@ jobs:
         with:
           node-version: '26'
       - run: node examples/full-stack/smoke.js
-      - run: node --test test/privacy.test.js
+      - run: node --test test/*.test.js
       - run: node tools/check.js
 
   corpus-docs:

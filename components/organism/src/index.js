@@ -9,5 +9,5 @@ module.exports = {
   metabolism: require('./metabolism'),
   history: require('./history'),
   recovery: require('./recovery'),
-  experimental: require('./experimental'),
+  experimental: require('../experimental'),
 };

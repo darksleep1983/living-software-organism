@@ -2,7 +2,7 @@
 
 # AI agents change. Your project remembers.
 
-[Русская версия](README.ru.md) · [Quick start](docs/getting-started.md) · [Workspace demo](components/organism/docs/workspace.md) · [Architecture](docs/architecture.md)
+[Русская версия](README.ru.md) · [Quick start](docs/getting-started.md) · [Five-minute walkthrough](docs/handoff-walkthrough.md) · [Workspace demo](components/organism/docs/workspace.md) · [Architecture](docs/architecture.md)
 
 **Living Software Organism (LSO)** helps you pick up where you left off when you switch AI coding agents. Your project keeps its rules, decisions and next step in plain Markdown. A local command checks whether those records agree.
 
@@ -21,6 +21,8 @@ Imagine you're building a reader with offline search. You finish one session in 
 **When you return**, give the next agent access to the same project and ask it to read `AGENTS.md`, `PROJECT.md` and `STATUS.md`, check the current files and try the empty-index case. It can start with a specific test, even in a fresh chat.
 
 You choose what to record. LSO doesn't read your chats or update the handoff automatically.
+
+For a concrete copy-paste tour with commands and a prompt for the second agent, see the [five-minute walkthrough](docs/handoff-walkthrough.md).
 
 ## Try it in your project
 
@@ -97,7 +99,7 @@ LSO doesn't run a background service, repair code on its own, switch providers o
 
 See the [quick start](docs/getting-started.md) for running the source archive.
 
-Run the following checks at the repository root. The full suite includes Python tests for Project Corpus.
+Run the following checks at the repository root. The full suite also runs Python tests for Project Corpus and needs Python 3.11 or newer. `node tools/verify.js` automatically selects a compatible `PYTHON`, `python3`, `python` or, on Windows, `py -3`.
 
 ```sh
 node tools/verify.js

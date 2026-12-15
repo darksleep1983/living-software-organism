@@ -11,7 +11,7 @@ const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'lso-source-'));
 const extracted = path.join(workspace, 'Extracted Source');
 try {
   fs.mkdirSync(extracted);
-  for (const name of ['cli.js', 'package.json', 'src', 'schemas', 'templates', 'examples']) {
+  for (const name of ['cli.js', 'package.json', 'lib', 'src', 'experimental', 'schemas', 'templates', 'examples']) {
     fs.cpSync(path.join(organism, name), path.join(extracted, name), { recursive: true });
   }
   const entry = path.join(extracted, 'cli.js');

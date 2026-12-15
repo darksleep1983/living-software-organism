@@ -3,8 +3,8 @@
 // Experimental, read-only workspace projection. Host names and scopes are
 // logical identifiers. They are never resolved as network or filesystem paths.
 const fs = require('node:fs');
-const {confined, relative} = require('./paths');
-const {sha} = require('./shared');
+const {confined, relative} = require('../src/paths');
+const {sha} = require('../src/shared');
 
 function requireValue(ok, code) {
   if (!ok) throw Object.assign(new Error(code), {code});

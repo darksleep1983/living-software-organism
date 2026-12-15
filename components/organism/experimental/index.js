@@ -3,18 +3,18 @@
 // Unversioned LSO candidate. No execution, network, restore or deletion API.
 const fs = require('fs');
 const crypto = require('crypto');
-const recovery = require('./recovery');
+const recovery = require('../src/recovery');
 const sha = recovery.stableSha;
 const STATES = ['READY', 'DEGRADED', 'RECOVERABLE', 'NOT_RECOVERABLE', 'ALIVE'];
 const CLASSES = ['CANONICAL', 'DURABLE', 'RUNTIME', 'CACHE', 'TEMP', 'SUPERSEDED', 'ORPHANED', 'UNKNOWN'];
-const {demand, seal, intact, fileHash} = require('./shared');
+const {demand, seal, intact, fileHash} = require('../src/shared');
 function keys(value, allowed) {
   demand(value && typeof value === 'object' && !Array.isArray(value), 'OBJECT_REQUIRED');
   demand(Object.keys(value).every(k => allowed.includes(k)), 'UNKNOWN_FIELD');
 }
 function id(value) { demand(typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(value), 'INVALID_ID'); }
 function hash(value) { demand(typeof value === 'string' && /^[a-f0-9]{64}$/.test(value), 'HASH_REQUIRED'); }
-const {confined, relative} = require('./paths');
+const {confined, relative} = require('../src/paths');
 function gitHead(root) {
   const file=confined(root,'.git/HEAD');
   const head=fs.readFileSync(file,'utf8').trim();

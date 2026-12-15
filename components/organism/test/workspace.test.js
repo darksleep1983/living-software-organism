@@ -5,7 +5,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const os = require('node:os');
 const {spawnSync} = require('node:child_process');
-const workspace = require('../src/workspace');
+const workspace = require('../experimental/workspace');
 const example = path.join(__dirname,'../examples/workspace');
 const data = () => workspace.read(example);
 const run = (...args) => spawnSync(process.execPath,[path.join(__dirname,'../cli.js'),'workspace',...args],{encoding:'utf8',timeout:8000});

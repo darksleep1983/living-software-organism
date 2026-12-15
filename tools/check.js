@@ -63,17 +63,27 @@ assert(checkPrivacy(root), 'PRIVATE_LEAK_FINDINGS');
 
 const linkPattern = /\[[^\]]+\]\(([^)]+)\)/g;
 const broken = [];
-for (const rel of ['README.md','README.ru.md','LICENSING.md','docs/architecture.md','docs/getting-started.md','docs/getting-started.ru.md','docs/provenance.md']) {
-  const file = path.join(root, rel);
+const markdownFiles = [];
+(function walkMarkdown(dir) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    if (['.git', '.project-corpus', '.lso-runtime', 'Backups', 'node_modules', 'coverage', 'HANDOFF.md', 'CHECKPOINT.md'].includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkMarkdown(full);
+    else if (entry.name.endsWith('.md')) markdownFiles.push(full);
+  }
+})(root);
+for (const file of markdownFiles.sort()) {
+  const rel = path.relative(root, file).replaceAll('\\', '/');
   const content = fs.readFileSync(file, 'utf8');
   let match;
+  linkPattern.lastIndex = 0;
   while ((match = linkPattern.exec(content))) {
     const target = match[1].split('#', 1)[0].replace(/^<|>$/g, '');
-    if (!target || /^(?:https?:|mailto:)/.test(target)) continue;
+    if (!target || /^(?:[a-z][a-z0-9+.-]*:|#)/i.test(target)) continue;
     if (!fs.existsSync(path.resolve(path.dirname(file), target))) broken.push(rel + ' -> ' + match[1]);
   }
 }
-assert.deepEqual(broken, [], 'BROKEN_ROOT_LINKS');
+assert.deepEqual(broken, [], 'BROKEN_PUBLIC_LINKS');
 
 console.log(JSON.stringify({
   result: 'PASS',
@@ -81,5 +91,6 @@ console.log(JSON.stringify({
   corpus_manifest_sha256: hash(path.join(corpus, 'MANIFEST_SHA256.json')),
   private_leak_findings: 0,
   broken_root_links: broken.length,
+  markdown_files_checked: markdownFiles.length,
   nested_git: false
 }));

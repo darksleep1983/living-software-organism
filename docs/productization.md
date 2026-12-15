@@ -30,7 +30,7 @@ A Task/Report is **not** required for every tiny change by LSO itself. Use one w
 - Checkpoint verified changes during work; CLOSE completed changed work or a handoff before the final report. Use the project's own mechanism, without requiring a new service or file format. Preserve open work and an exact next action.
 - Replace superseded current claims in STATUS instead of appending contradictory versions. Preserve earlier evidence in reports/history; never discard unknown state. Add AGENTS rules only for demonstrated gaps; prefer replacement over duplication.
 - PASS/STABLE describe consistency of declared project substrate, not application behavior. Record configuration, running process, functional scenarios and recovery separately with dated evidence. NOT_RUN/PARTIAL are not DONE; self-check is not independent acceptance.
-- Optional Memory Doctor flags bounded drift signals; it cannot prove the truth of every statement or automatically repair authority.
+- `lso findings` lists bounded consistency findings with proposal-only next actions; it cannot prove the truth of every statement or automatically repair authority.
 
 ## Human-facing commands
 
@@ -87,8 +87,9 @@ The stable implementation keeps existing API names for compatibility:
 | capsule | Bounded reconstruction evidence |
 | trace | Causal evidence tracing |
 | phenotype | Declared property comparison |
+| workspace preview (experimental) | Declared cross-project links, impact paths and overlapping edit claims; no runtime verification or locks |
 
-These names are advanced architecture vocabulary. They are not required for the everyday CLI path.
+These names are advanced architecture vocabulary. They are not required for the everyday CLI path. Experimental code lives separately under `experimental/` and is exposed through `lso.experimental`; the workspace commands are an unversioned preview, not part of the stable v0.1-v0.7 contracts.
 
 ## Safety
 
