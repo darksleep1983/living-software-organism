@@ -41,7 +41,7 @@ node components/organism/cli.js doctor YOUR_PROJECT_PATH
 
 Fill in the project description and record where you left off. The `doctor` command checks that your records agree. Run your application tests separately.
 
-[Install the CLI from a GitHub archive](docs/getting-started.md)
+[Run the CLI from a GitHub archive](docs/getting-started.md)
 
 ## Explore a workspace
 
@@ -93,17 +93,16 @@ For longer work, keep task descriptions and verification reports when the projec
 LSO doesn't run a background service, repair code on its own, switch providers or publish anything. The explicit `lso origin verify` command contacts the configured Git origin. See [safety](components/organism/docs/safety.md) and [recovery](components/organism/docs/recovery.md).
 
 <details>
-<summary><strong>Build the candidate and run repository checks</strong></summary>
+<summary><strong>Run repository checks</strong></summary>
 
-See the [quick start](docs/getting-started.md) for a verified local tarball installation.
+See the [quick start](docs/getting-started.md) for running the source archive.
 
 Run the following checks at the repository root. The full suite includes Python tests for Project Corpus.
 
 ```sh
-npm test
-npm run check
-npm run demo
-npm run pack:organism
+node tools/verify.js
+node tools/check.js
+node components/organism/examples/productization-demo.js
 ```
 
 The [architecture guide](docs/architecture.md) covers LSO v0.1–v0.7 and the experimental systems. [Project Corpus](components/project-corpus/README.md) uses Protocol 2.0 and offers an optional Python Runtime 2.2.0. See the [API reference](components/organism/docs/api.md) for programmatic use.

@@ -1,6 +1,6 @@
 {
   "name": "living-software-organism",
-  "version": "0.1.0-rc.7",
+  "version": "0.1.0-rc.8",
   "private": true,
   "description": "Give your software projects a memory of their own. Keep context, track dependencies and pick up where you left off across AI agents and sessions.",
   "license": "MIT",
@@ -17,8 +17,7 @@
     "smoke": "node examples/smoke.js",
     "check": "node scripts/check.js",
     "demo": "node examples/productization-demo.js",
-    "pack:smoke": "node scripts/pack-smoke.js",
-    "test:installed-bin": "node scripts/pack-smoke.js"
+    "test:source": "node scripts/source-smoke.js"
   },
   "files": [
     "cli.js",

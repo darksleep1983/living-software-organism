@@ -41,7 +41,7 @@ node components/organism/cli.js doctor YOUR_PROJECT_PATH
 
 Заполните описание проекта и укажите, на чём остановились. Команда `doctor` проверяет согласованность записей. Само приложение нужно тестировать отдельно.
 
-[Как установить CLI из архива GitHub](docs/getting-started.ru.md)
+[Как запустить CLI из архива GitHub](docs/getting-started.ru.md)
 
 ## Что зависит от сервиса catalog?
 
@@ -93,17 +93,16 @@ node components/organism/cli.js workspace map components/organism/examples/works
 LSO не запускает фоновую службу, не исправляет код самостоятельно, не переключает провайдеров и ничего не публикует. Команда `lso origin verify` по явному запросу обращается к настроенному источнику Git. Подробнее о [безопасности](components/organism/docs/safety.md) и [восстановлении](components/organism/docs/recovery.md).
 
 <details>
-<summary><strong>Собрать пакет из исходников и проверить репозиторий</strong></summary>
+<summary><strong>Проверить репозиторий</strong></summary>
 
-Локальная установка из проверенного архива описана в [быстром старте](docs/getting-started.ru.md).
+Запуск из архива описан в [быстром старте](docs/getting-started.ru.md).
 
 Проверки запускаются из корня репозитория. В полный набор входят тесты Project Corpus на Python.
 
 ```sh
-npm test
-npm run check
-npm run demo
-npm run pack:organism
+node tools/verify.js
+node tools/check.js
+node components/organism/examples/productization-demo.js
 ```
 
 [Руководство по архитектуре](docs/architecture.md) описывает версии LSO v0.1–v0.7 и экспериментальные функции. [Project Corpus](components/project-corpus/README.ru.md) использует протокол 2.0. При необходимости можно подключить Project Corpus Runtime 2.2.0 на Python. Для интеграции с кодом есть [справочник API](components/organism/docs/api.md).

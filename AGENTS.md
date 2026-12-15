@@ -28,7 +28,7 @@ Download a source ZIP from GitHub Releases or clone this repository. Read the ta
 1. Check Node.js 26+ and confirm the source root and the existing target project path. Source execution needs no dependency installation.
 2. Run `node components/organism/cli.js init YOUR_PROJECT_PATH --dry-run` from the source root. Replace the placeholder with the actual path and review the proposed files.
 3. Only when initialization is authorized, repeat with `--yes` in place of `--dry-run`. Run `node components/organism/cli.js doctor YOUR_PROJECT_PATH` and report any remaining findings.
-4. For an optional offline install use the verified GitHub release archive in [the quick start](docs/getting-started.md). Keep distribution on GitHub. Run `npm test` and `npm run check` for repository changes.
+4. For repository changes, run `node tools/verify.js` and `node tools/check.js` from the source root. Publish source releases only on GitHub.
 
 ## START
 
@@ -63,7 +63,7 @@ Path-sensitive organism operations remain confined to an explicit project root a
 - Check top-level, HEAD, status and complete task diff before staging.
 - Stage only exact reviewed files. Do not use blanket add.
 - Local commits require an Owner-authorized Task.
-- Push, remote creation, tag, release, registry publication, repository archive/delete and settings changes require separate explicit Owner authority.
+- Push, remote creation, tag, release, repository archive/delete and settings changes require separate explicit Owner authority.
 - Local .project-corpus continuity is root-only and ignored by product Git.
 - Nested .project-corpus directories inside the Project Corpus component are public templates/fixtures and must remain versioned.
 
@@ -71,7 +71,7 @@ Path-sensitive organism operations remain confined to an explicit project root a
 
 The umbrella repository and organism layer are MIT-licensed under the root LICENSE; the organism package also carries its MIT component license.
 
-The embedded Project Corpus component retains its own MIT license and attribution. Licensing does not grant publication authority: push, tags, releases and registry publication remain separately Owner-controlled under the Git gates above.
+The embedded Project Corpus component retains its own MIT license and attribution. Licensing does not grant publication authority: push, tags, releases remain separately Owner-controlled under the Git gates above.
 
 ## CLOSE
 

@@ -25,7 +25,7 @@ node components/organism/cli.js doctor YOUR_PROJECT_PATH
 
 Fill in the project description and record where you left off. The `doctor` command checks that your records agree. Run your application tests separately.
 
-[Install the CLI from a GitHub archive](https://github.com/darksleep1983/living-software-organism/blob/main/docs/getting-started.md)
+[Run the CLI from a GitHub archive](https://github.com/darksleep1983/living-software-organism/blob/main/docs/getting-started.md)
 
 For example, record that offline search works with a populated index and that the empty-index case still needs a test. The next agent can start with that test.
 
@@ -111,9 +111,9 @@ The core does not require a database, an AI provider or the optional Project Cor
 ## Development
 
 ```sh
-npm test
-npm run smoke
-npm run check
+node --test test/*.test.js
+node examples/smoke.js
+node scripts/check.js
 ```
 
 Generated evidence belongs under the configured project-local runtime directory, default `.lso-runtime`.

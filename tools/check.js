@@ -36,28 +36,27 @@ assert.equal(rootPackage.private, true);
 assert(fs.existsSync(path.join(root, 'LICENSE')), 'ROOT_MIT_LICENSE_MISSING');
 assert.equal(rootPackage.scripts.test, 'node tools/verify.js');
 assert.equal(rootPackage.scripts.check, 'node tools/check.js');
-assert(rootPackage.scripts.demo && rootPackage.scripts['pack:organism']);
+assert(rootPackage.scripts.demo && rootPackage.scripts['test:source']);
 
 const organismPackage = JSON.parse(fs.readFileSync(path.join(organism, 'package.json'), 'utf8'));
 assert.equal(organismPackage.name, 'living-software-organism');
-assert.equal(organismPackage.version, '0.1.0-rc.7');
+assert.equal(organismPackage.version, '0.1.0-rc.8');
 assert.equal(organismPackage.private, true);
 assert.equal(organismPackage.bin.lso, 'cli.js');
 assert.equal(organismPackage.license, 'MIT');
 assert(fs.existsSync(path.join(organism, 'LICENSE')), 'ORGANISM_MIT_LICENSE_MISSING');
 
-// Keep user-facing setup instructions aligned with the two offline install paths.
+// The public setup guides should work directly from a source download.
+const packageManagerReference = /\b(?:npm|npx|npmjs)(?:\b|\.)/i;
 for (const suffix of ['.md', '.ru.md']) {
   for (const page of ['README', 'components/organism/README', 'docs/getting-started', 'docs/productization']) {
     const guide = fs.readFileSync(path.join(root, page + suffix), 'utf8');
     assert(guide.includes('node components/organism/cli.js init YOUR_PROJECT_PATH --dry-run'), page + suffix);
-    assert(!/\bnpm\s+(?:i|install|add)\b[^\n]*\sliving-software-organism(?:@|\s|$)/i.test(guide), 'REGISTRY_INSTALL_IN_GUIDE');
-    if (page === 'docs/getting-started') {
-      assert(guide.includes('SHA256SUMS') && guide.includes('npm install --offline'), 'OFFLINE_INSTALL_GUIDE');
-      assert(guide.includes(organismPackage.name + '-' + organismPackage.version + '.tgz'), 'RELEASE_FILENAME');
-    }
+    assert(!packageManagerReference.test(guide), 'UNSUPPORTED_SETUP_PATH:' + page + suffix);
   }
 }
+assert(!packageManagerReference.test(fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8')), 'UNSUPPORTED_AGENT_SETUP');
+assert(!packageManagerReference.test(fs.readFileSync(path.join(root, '.github/workflows/ci.yml'), 'utf8')), 'PACKAGE_MANAGER_IN_CI');
 
 const { run: checkPrivacy } = require('./privacy');
 assert(checkPrivacy(root), 'PRIVATE_LEAK_FINDINGS');

@@ -33,7 +33,7 @@ for (const file of ['context.test.js','recovery.test.js','stable.test.js','exper
 
 run('Organism smoke', process.execPath, [path.join('examples','smoke.js')], organism);
 run('Productization demo', process.execPath, [path.join('examples','productization-demo.js')], organism);
-run('Local npm-pack consumer smoke', process.execPath, [path.join('scripts','pack-smoke.js')], organism);
+run('Standalone source smoke', process.execPath, [path.join('scripts','source-smoke.js')], organism);
 run('Organism static checks', process.execPath, [path.join('scripts','check.js')], organism);
 run('Full-stack integration', process.execPath, [path.join('examples','full-stack','smoke.js')], root);
 run('Privacy tests', process.execPath, ['--test',path.join('test','privacy.test.js')], root);

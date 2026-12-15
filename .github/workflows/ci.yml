@@ -40,11 +40,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - run: npm test
-      - run: npm run smoke
-      - run: npm run demo
-      - run: npm run pack:smoke
-      - run: npm run check
+      - run: node --test test/*.test.js
+      - run: node examples/smoke.js
+      - run: node examples/productization-demo.js
+      - run: node scripts/source-smoke.js
+      - run: node scripts/check.js
 
   integration:
     runs-on: ubuntu-latest

@@ -17,7 +17,7 @@ node components/organism/cli.js init YOUR_PROJECT_PATH --yes
 node components/organism/cli.js doctor YOUR_PROJECT_PATH
 ```
 
-The CLI requires neither Python nor an npm account. Project Corpus works independently. For multiple projects, see the [Workspace preview](../components/organism/docs/workspace.md).
+The CLI runs directly with Node.js. Project Corpus works independently. For multiple projects, see the [Workspace preview](../components/organism/docs/workspace.md).
 
 In the examples below, `lso` is shorthand for `node components/organism/cli.js` from the source root. Supply your project path as shown above. Initialization leaves compatible existing records intact and does not install dependencies, run project scripts or create commits.
 
@@ -86,37 +86,19 @@ If the project already has a compatible Project Corpus V2 layout, `lso init` add
 
 If all you need is durable identity/current-state handoff, Project Corpus can still be used by itself. LSO is optional.
 
-## Optional local installation
-
-Download the CLI `.tgz` and `SHA256SUMS` from **Assets** in the same [GitHub release](https://github.com/darksleep1983/living-software-organism/releases/tag/v0.1.0-rc.7). Save both files in a new empty directory and open a terminal there. Check the archive with Node.js.
-
-```sh
-node -e "const fs=require('node:fs'),f='living-software-organism-0.1.0-rc.7.tgz',h=require('node:crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex');require('node:assert/strict').equal(fs.readFileSync('SHA256SUMS','utf8').trim(),h+'  '+f);console.log('OK')"
-```
-
-Continue only if the result is `OK`. Installing in a separate folder keeps your application's dependencies intact. Replace `YOUR_PROJECT_PATH` with an absolute path to the project.
-
-```sh
-npm install --offline --ignore-scripts --no-audit --no-fund --no-save ./living-software-organism-0.1.0-rc.7.tgz
-npx --offline --no-install lso init YOUR_PROJECT_PATH --dry-run
-```
-
-To build your own archive, run `npm pack ./components/organism --offline --ignore-scripts` from the source root. Move the result to a separate folder and use its filename in the install command. The published checksum applies only to the downloaded archive. The `private` flag prevents accidental publication to the npm registry.
-
 ## Repository verification
 
 From the repository root:
 
 ```sh
-npm test
-npm run check
-npm run demo
-npm run pack:organism
+node tools/verify.js
+node tools/check.js
+node components/organism/examples/productization-demo.js
 ```
 
 ## Version and safety boundaries
 
-Package version is `0.1.0-rc.7`. Accepted LSO architecture remains v0.1-v0.7. Experimental Organ Systems remain unversioned. Project Corpus remains Protocol 2.0 with optional Runtime 2.2.0.
+Package version is `0.1.0-rc.8`. Accepted LSO architecture remains v0.1-v0.7. Experimental Organ Systems remain unversioned. Project Corpus remains Protocol 2.0 with optional Runtime 2.2.0.
 
 LSO does not autonomously repair, execute arbitrary shell commands, poll in the background, delete project files, perform live restore, switch providers, spend money or publish. `doctor` never fetches from the network.
 

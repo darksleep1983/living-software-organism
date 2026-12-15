@@ -25,7 +25,7 @@ node components/organism/cli.js doctor YOUR_PROJECT_PATH
 
 Заполните описание проекта и укажите, на чём остановились. Команда `doctor` проверяет согласованность записей. Само приложение нужно тестировать отдельно.
 
-[Как установить CLI из архива GitHub](https://github.com/darksleep1983/living-software-organism/blob/main/docs/getting-started.ru.md)
+[Как запустить CLI из архива GitHub](https://github.com/darksleep1983/living-software-organism/blob/main/docs/getting-started.ru.md)
 
 ## Что оставить следующему агенту
 
@@ -68,9 +68,9 @@ node components/organism/cli.js doctor YOUR_PROJECT_PATH
 Запустите из каталога исходников компонента.
 
 ```sh
-npm test
-npm run smoke
-npm run check
+node --test test/*.test.js
+node examples/smoke.js
+node scripts/check.js
 ```
 
 Результаты проверок по умолчанию сохраняются в `.lso-runtime` внутри проекта.

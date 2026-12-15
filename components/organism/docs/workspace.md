@@ -21,7 +21,7 @@ In the [sample](../examples/workspace/lso.workspace.json), the indexer requires 
 
 ## Describe your own workspace
 
-Copy the sample to a new `lso.workspace.json` in a directory you control. Do not overwrite an existing manifest. All commands accept the directory as the last positional argument and otherwise use the current directory. With this candidate installed locally, run `npx --offline --no-install lso workspace list` in that directory.
+Copy the sample to a new `lso.workspace.json` in a directory you control. From the source root run `node components/organism/cli.js workspace list YOUR_WORKSPACE_PATH`.
 
 | Field | Contract |
 |---|---|

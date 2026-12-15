@@ -17,9 +17,9 @@ node components/organism/cli.js init YOUR_PROJECT_PATH --yes
 node components/organism/cli.js doctor YOUR_PROJECT_PATH
 ```
 
-Для запуска CLI не нужны Python и учётная запись npm. Project Corpus можно использовать отдельно. Для нескольких проектов см. [обзор Workspace](../components/organism/docs/workspace.ru.md).
+CLI запускается напрямую через Node.js. Project Corpus можно использовать отдельно. Для нескольких проектов см. [обзор Workspace](../components/organism/docs/workspace.ru.md).
 
-Команды ниже сокращены. Вместо `lso` можно писать `node components/organism/cli.js` из корня исходников и передавать путь к своему проекту. Инициализация не устанавливает зависимости приложения, не запускает его скрипты и не перезаписывает существующие совместимые файлы проекта.
+Команды ниже сокращены. Вместо `lso` пишите `node components/organism/cli.js` из корня исходников и передавать путь к своему проекту. Инициализация не устанавливает зависимости приложения, не запускает его скрипты и не перезаписывает существующие совместимые файлы проекта.
 
 ## Что добавляется в проект
 
@@ -86,35 +86,17 @@ LSO можно использовать, вообще не изучая биол
 
 Если вам нужен только долговечный handoff идентичности и текущего состояния, Project Corpus можно использовать отдельно. LSO необязателен.
 
-## Необязательная локальная установка
-
-Скачайте архив CLI `.tgz` и файл `SHA256SUMS` из раздела **Assets** одного [выпуска на GitHub](https://github.com/darksleep1983/living-software-organism/releases/tag/v0.1.0-rc.7). Сохраните оба файла в отдельной пустой папке и откройте в ней терминал. Следующая команда проверяет целостность архива средствами Node.js.
-
-```sh
-node -e "const fs=require('node:fs'),f='living-software-organism-0.1.0-rc.7.tgz',h=require('node:crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex');require('node:assert/strict').equal(fs.readFileSync('SHA256SUMS','utf8').trim(),h+'  '+f);console.log('OK')"
-```
-
-Продолжайте только при результате `OK`. Установка в отдельную папку оставляет зависимости вашего приложения без изменений. Замените `YOUR_PROJECT_PATH` абсолютным путём к проекту.
-
-```sh
-npm install --offline --ignore-scripts --no-audit --no-fund --no-save ./living-software-organism-0.1.0-rc.7.tgz
-npx --offline --no-install lso init YOUR_PROJECT_PATH --dry-run
-```
-
-Если вы собираете пакет самостоятельно, выполните в корне исходников `npm pack ./components/organism --offline --ignore-scripts`. Перенесите полученный архив в отдельную папку и используйте его имя в команде установки. Контрольная сумма из выпуска относится только к загруженному архиву. Параметр `private` защищает пакет от случайной публикации в реестре npm.
-
 ## Проверки репозитория
 
 ```sh
-npm test
-npm run check
-npm run demo
-npm run pack:organism
+node tools/verify.js
+node tools/check.js
+node components/organism/examples/productization-demo.js
 ```
 
 ## Версии и границы безопасности
 
-Версия пакета: `0.1.0-rc.7`. Принятая архитектура LSO остаётся v0.1-v0.7. Экспериментальные Organ Systems остаются без версии. Project Corpus сохраняет Protocol 2.0 и optional Runtime 2.2.0.
+Версия пакета: `0.1.0-rc.8`. Принятая архитектура LSO остаётся v0.1-v0.7. Экспериментальные Organ Systems остаются без версии. Project Corpus сохраняет Protocol 2.0 и optional Runtime 2.2.0.
 
 LSO не чинит автономно, не запускает произвольный shell, не опрашивает в фоне, не удаляет файлы проекта, не выполняет live restore, не переключает провайдеров, не списывает деньги и не публикует. `doctor` не делает сетевой fetch.
 
