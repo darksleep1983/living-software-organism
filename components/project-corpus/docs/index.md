@@ -19,7 +19,7 @@ enforcement, verified writes, audit/recovery, CLI, and a local stdio MCP adapter
 
 ## Start manually
 
-Copy the [V2 minimal template](https://github.com/darksleep1983/project-corpus/tree/main/templates/v2/minimal)
+Copy the [V2 minimal template](https://github.com/darksleep1983/living-software-organism/tree/main/components/project-corpus/templates/v2/minimal)
 into a project, fill `PROJECT.md` and `STATUS.md`, then give the agent the
 project folder or upload the canonical files. The [Quick Start](quickstart.md)
 has the exact paths and a ready-to-use loading prompt.
@@ -35,10 +35,9 @@ has the exact paths and a ready-to-use loading prompt.
 The Runtime implements the Protocol; it never silently defines or broadens it.
 For security and platform boundaries, start with the [security model](security.md).
 
-Higher-level lifecycle, recovery, or orchestration systems can build on Project
-Corpus while retaining their own contracts. Living Software Organism is one
-independent reference direction; Project Corpus is not LSO and does not require
-it.
+Living Software Organism includes Project Corpus in `components/project-corpus`.
+Its CLI checks project records through an adapter. You can also use the
+Markdown protocol independently.
 
 ## Context Intelligence 2.2.0
 
@@ -57,5 +56,5 @@ a separate V2 destination without rewriting V1 templates. See
 [Migration](migration/v1-read-only-planner.md).
 
 The documentation site is an English-first reference. The repository keeps
-[Russian documentation](https://github.com/darksleep1983/project-corpus/blob/main/README.ru.md)
+[Russian documentation](https://github.com/darksleep1983/living-software-organism/blob/main/components/project-corpus/README.ru.md)
 alongside English source documentation.

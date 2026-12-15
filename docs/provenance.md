@@ -4,17 +4,11 @@ The unified repository was assembled from two independently verified local produ
 
 ## Project Corpus
 
-Imported product snapshot:
-
-facf215b156f1c577618af113fa1018d9af79950
-
-The embedded component is checked against its own MANIFEST_SHA256.json. Protocol 2.0, Runtime 2.2.0, package identity and component license were preserved.
-
-After the unified repository was published, the former standalone Project Corpus repository received only a redirect/archive commit and was archived as a historical/reference source:
-
-6f471fde1e985421ab5b75cf81d8890ae4fe4da1
-
-The embedded component remains provenance-bound to the earlier facf215b snapshot. The later archive/redirect commit is intentionally not folded into the embedded component because it describes the standalone repository's retirement, not a Protocol/Runtime product change.
+The [embedded component](../components/project-corpus/README.md) derives from
+source snapshot `facf215b156f1c577618af113fa1018d9af79950`. Its protocol
+(2.0), optional Python Runtime (2.2.0), distribution name and MIT license
+remain intact. The component manifest covers the current files, including
+the integration guides, updated links and regression tests.
 
 ## Organism component
 

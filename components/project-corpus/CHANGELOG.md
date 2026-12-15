@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Clarified non-normative continuity hygiene and evidence boundaries; added synthetic Memory Doctor regression coverage. Protocol and Runtime versions and code are unchanged.
+
 ## 2.2.0 — 2026-09-25
 
 - Added optional, policy-scoped, rebuildable Context Intelligence index without source text, external database, LLM, network, or new dependencies.

@@ -30,6 +30,6 @@ project.
 ## Feedback
 
 For bugs, setup questions, or improvement ideas, use
-[GitHub Issues](https://github.com/darksleep1983/project-corpus/issues).
+[GitHub Issues](https://github.com/darksleep1983/living-software-organism/issues).
 Search existing issues first and never post passwords, tokens, private keys,
 seed phrases, personal Corpus contents, or other secrets.

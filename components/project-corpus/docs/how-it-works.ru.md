@@ -38,7 +38,7 @@ Project Corpus хранит рабочую идентичность и непр�
 
 В существующих проектах V1 сохраняются исходные семь файлов и инструкции
 режимов доступа. Эти имена принадлежат V1; новые проекты следует начинать с
-[минимального шаблона V2](https://github.com/darksleep1983/project-corpus/tree/main/templates/v2/minimal)
+[минимального шаблона V2](https://github.com/darksleep1983/living-software-organism/tree/main/components/project-corpus/templates/v2/minimal)
 и [Quick Start](quickstart.md).
 Необязательный Runtime может read-only спланировать миграцию и создать отдельное
 назначение V2, не переписывая файлы V1. См. инструкции для [прямой папки](access/direct-folder.ru.md),

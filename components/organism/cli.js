@@ -232,12 +232,50 @@ function runGit(cwd,args,timeout=30000) {
 function argValue(args,key) { const i=args.indexOf(key); return i>=0?args[i+1]:null; }
 function argValues(args,key) { const r=[]; for(let i=0;i<args.length;i++) if(args[i]===key) {if(args[i+1]) r.push(args[i+1]);} return r; }
 function renderInit(p) { return `Detected:\n  Git repository          ${p.detected.git?'yes':'no'}\n  Project Corpus V2       ${p.detected.projectCorpusV2?'yes':'no'}\n  package.json            ${p.detected.packageJson?'yes':'no'}\n  test command            ${p.detected.testCommand?'detected (informational)':'not detected'}\n\nWill create:\n${p.create.length?p.create.map(x=>'  '+x).join('\n'):'  (nothing)'}\n\nWill not modify:\n${p.willNotModify.map(x=>'  '+x).join('\n')}\n`; }
-function help() { return `Living Software Organism ${VERSION}\nKeep project identity, current state, health and recovery evidence with the project.\n\nQuick start:\n  lso init --dry-run\n  lso init --yes\n  lso doctor\n\nUsage: lso <command> [path] [options]\n\nEveryday commands:\n  init [path] [--dry-run|--yes] [--json]   Add project-owned continuity\n  doctor [path] [--json]                   Check identity, continuity, health and recovery evidence\n  status [path] [--json]                   Compact current snapshot\n  findings [path] [--json]                 Current proposal-only findings\n\nAgent and recovery evidence:\n  context [path] --json                    Bounded agent handoff pointers and evidence\n  recover plan [path] [--json]             Deterministic recovery evidence plan\n  recover deps [path] [--json]             Declared recovery dependencies\n  recover rehearse [path] [--json]         Isolated recovery rehearsal\n  origin verify [path] [--json]             Explicit bounded Git source verifier\n  version | --version                      Product and architecture version\n\nOptions:\n  --json  Machine-readable output   --dry-run  Plan only   --yes  Approve shown deterministic init plan\n\nArchitecture vocabulary remains available in the API; you do not need it for everyday use.\nNo automatic repair, live restore, deletion, shell execution or publication.\n`; }
+function help() { return `Living Software Organism ${VERSION}\nKeep project identity, current state, health and recovery evidence with the project.\n\nQuick start:\n  lso init --dry-run\n  lso init --yes\n  lso doctor\n\nUsage: lso <command> [path] [options]\n\nEveryday commands:\n  init [path] [--dry-run|--yes] [--json]   Add project-owned continuity\n  doctor [path] [--json]                   Check identity, continuity, health and recovery evidence\n  status [path] [--json]                   Compact current snapshot\n  findings [path] [--json]                 Current proposal-only findings\n\nWorkspace preview (read-only):\n  workspace check|list [root] [--json]     Inspect declared nodes, links and scope conflicts\n  workspace impact|uses ID [root] [--json] Trace affected consumers or dependencies\n  workspace map [root]                     Print a standalone HTML map to stdout\n\nAgent and recovery evidence:\n  context [path] --json                    Bounded agent handoff pointers and evidence\n  recover plan [path] [--json]             Deterministic recovery evidence plan\n  recover deps [path] [--json]             Declared recovery dependencies\n  recover rehearse [path] [--json]         Isolated recovery rehearsal\n  origin verify [path] [--json]             Explicit bounded Git source verifier\n  version | --version                      Product and architecture version\n\nOptions:\n  --json  Machine-readable output   --dry-run  Plan only   --yes  Approve shown deterministic init plan\n\nArchitecture vocabulary remains available in the API; you do not need it for everyday use.\nNo automatic repair, live restore, deletion, shell execution or publication.\n`; }
+function workspaceCommand(args, opt) {
+  const workspace = require('./src/workspace');
+  const action = args.shift();
+  const lookup = action === 'impact' || action === 'uses';
+  const key = lookup ? args.shift() : undefined;
+  if (!['list','check','map','impact','uses'].includes(action) || opt.yes || opt.dry ||
+      (lookup && (!key || key.startsWith('-'))) || args.length > 1 ||
+      args.some(a => a.startsWith('-')) || (action === 'map' && opt.json)) {
+    fail('USAGE','Usage: lso workspace check|list|map|impact ID|uses ID [root] [--json except map]');
+  }
+  const data = workspace.read(resolveRoot(args[0]));
+  if (action === 'map') {
+    process.stdout.write(workspace.html(data));
+    return EXIT.OK;
+  }
+  const result = workspace.query(data, action, key);
+  if (opt.json) process.stdout.write(json(result));
+  else {
+    const lines = ['Declared workspace · runtime unverified'];
+    if (action === 'list') {
+      for (const n of result.nodes) lines.push(n.id+'  '+n.kind+' @ '+n.host);
+      for (const e of result.links) lines.push(e.from+' -> '+e.to+'  '+e.type);
+    } else if (action === 'check') {
+      lines.push(result.result+' · '+result.nodes+' nodes · '+result.links+' links · '+result.hosts+' hosts');
+      for (const node of result.unlinked) lines.push('No declared links: '+node);
+      for (const c of result.conflicts) lines.push('Overlapping claims: '+c.node+' / '+c.owners.join(', '));
+    } else {
+      lines.push(action === 'impact' ? 'Affected consumers of '+key : 'Dependencies of '+key);
+      if (!result.paths.length) lines.push('No declared paths. Verify before making changes.');
+      for (const p of result.paths) lines.push((p.conditional ? 'conditional' : 'required')+
+        '  '+p.route.join(' -> ')+'  ['+p.types.join(', ')+']');
+    }
+    process.stdout.write(lines.join('\n')+'\n');
+  }
+  return result.result === 'REVIEW' ? EXIT.DEGRADED : EXIT.OK;
+}
+
 function execute(argv) {
   let args=argv.slice(); const opt=options(args); args=args.filter(x=>!['--json','--yes','--dry-run'].includes(x));
   if(!args.length||args[0]==='--help'||args[0]==='-h') {process.stdout.write(help());return 0;}
   if(args[0]==='version'||args[0]==='--version'||args[0]==='-v') {const v={productVersion:VERSION,architecture:'v0.1-v0.7',experimental:'unversioned',projectCorpusProtocol:'2.0',projectCorpusRuntime:'2.2.0'};process.stdout.write(opt.json?json(v):`living-software-organism ${VERSION}\nArchitecture: v0.1-v0.7\nExperimental organs: unversioned\nProject Corpus Protocol: 2.0; optional Runtime: 2.2.0\n`);return 0;}
   const command=args.shift();
+  if(command==='workspace') return workspaceCommand(args,opt);
   if(command==='init') {const result=init(resolveRoot(args[0]),opt);if(opt.json)process.stdout.write(json(result));else if(result.result==='INITIALIZED')process.stdout.write('INITIALIZED'+String.fromCharCode(10));else process.stdout.write(renderInit(result)+'Result: '+result.result+String.fromCharCode(10));return result.result==='INITIALIZED'||opt.dry||opt.json?0:1;}
   if(command==='origin'&&args.shift()==='verify') {const root=resolveRoot(args[0]);const value=originVerify(root,args.slice(1));process.stdout.write(opt.json?json(value):`${value.result}\nCommit: ${value.commit}\nCovered files: ${value.coveredFiles.length}\nFull reconstruction: UNPROVEN\nReceipt: ${path.relative(root,path.join(root,'.lso-runtime','reacquisition',value.commit+'.json'))}\n`);return 0;}
   if(command==='recover') {
@@ -258,9 +296,9 @@ function execute(argv) {
   else process.stdout.write(json(value));
   return command==='doctor'&&value.homeostasis!=='STABLE'?EXIT.DEGRADED:EXIT.OK;
 }
-function renderDoctor(d) {return `Living Software Organism\n\nProject:              ${d.project.id||'unconfigured'}\nProject identity:     ${d.identity}\nCurrent continuity:   ${d.continuity}\nHealth:               ${d.homeostasis}\nRecovery evidence:    ${d.recovery}\nSource reacquisition: ${d.reacquisition}\nReproducibility:      ${d.phenotype}\n\nFindings: ${d.findings.length}\n${d.findings.map(f=>`  ${f.severity.padEnd(4)} ${f.id}: ${f.summary}`).join('\n')}\n\nNothing was changed.\n`;}
-function renderStatus(s) {return `Project: ${s.projectId||'unconfigured'}\nProject records agree: ${s.protocolAgreement?'yes':'no'}\nLifecycle: ${s.lifecycle}\nHealth: ${s.homeostasis}\nRecovery evidence: ${s.recovery}\nRecent history: ${s.latestHistory||'not recorded'}\nNo canonical files were changed.\n`;}
+function renderDoctor(d) {return `Living Software Organism\n\nProject:              ${d.project.id||'unconfigured'}\nProject identity:     ${d.identity}\nCurrent continuity:   ${d.continuity}\nHealth:               ${d.homeostasis}\nRecovery evidence:    ${d.recovery}\nSource reacquisition: ${d.reacquisition}\nReproducibility:      ${d.phenotype}\n\nFindings: ${d.findings.length}\n${d.findings.map(f=>`  ${f.severity.padEnd(4)} ${f.id}: ${f.summary}`).join('\n')}\n\nScope: declared project consistency and recovery evidence; application behavior was not tested.\nNothing was changed.\n`;}
+function renderStatus(s) {return `Project: ${s.projectId||'unconfigured'}\nProject records agree: ${s.protocolAgreement?'yes':'no'}\nLifecycle: ${s.lifecycle}\nHealth: ${s.homeostasis}\nRecovery evidence: ${s.recovery}\nRecent history: ${s.latestHistory||'not recorded'}\nScope: declared project consistency and recovery evidence; application behavior was not tested.\nNo canonical files were changed.\n`;}
 function renderFindings(items) {return items.length?items.map(f=>`${f.severity} ${f.id}: ${f.summary}\n  Next: ${f.nextAction}\n  Repair: ${f.repair}`).join('\n')+'\n':'No findings.\n';}
-if(require.main===module) { try { process.exitCode=execute(process.argv.slice(2)); } catch(e) { const errorCode=e.code||(e.message==='UNSAFE_TASK_ID'?'UNSAFE_TASK_ID':null); const usage=['USAGE','ROOT_REQUIRED','UNSAFE_PATH'].includes(errorCode); const degraded=['CONFIG_INVALID','CONFIG_MISSING','CORPUS_INCOMPATIBLE','CORPUS_ABSENT','IDENTITY_CONTINUITY','ACTIVE_TASK','UNSAFE_TASK_ID','SUBSTRATE_NOT_READY','ORIGIN_DECLARATION_REQUIRED','ORIGIN_FILES_REQUIRED','UNPROVEN_LOCAL_HEAD','UNPROVEN_DIRTY_TREE','GIT_REMOTE_FAILURE','GIT_TIMEOUT','GIT_UNAVAILABLE','LOCAL_FILE_MISSING','ORIGIN_COVERAGE_MISSING','ORIGIN_BYTES_DIFFER'].includes(errorCode); const code=usage?EXIT.USAGE:degraded?EXIT.DEGRADED:EXIT.ERROR; const message={schemaVersion:1,kind:'lso_cli_error',error:{code:errorCode||'INTERNAL_ERROR',message:e.message},authority:'NON_AUTHORITATIVE_DIAGNOSTIC'}; if(process.argv.includes('--json')) process.stdout.write(json(message)); else process.stderr.write(`${errorCode||'ERROR'}: ${e.message}\\n`); process.exitCode=code; } }
+if(require.main===module) { try { process.exitCode=execute(process.argv.slice(2)); } catch(e) { const errorCode=e.code||(e.message==='UNSAFE_TASK_ID'?'UNSAFE_TASK_ID':null); const usage=['USAGE','ROOT_REQUIRED','UNSAFE_PATH'].includes(errorCode); const degraded=errorCode?.startsWith('WORKSPACE_')||['CONFIG_INVALID','CONFIG_MISSING','CORPUS_INCOMPATIBLE','CORPUS_ABSENT','IDENTITY_CONTINUITY','ACTIVE_TASK','UNSAFE_TASK_ID','SUBSTRATE_NOT_READY','ORIGIN_DECLARATION_REQUIRED','ORIGIN_FILES_REQUIRED','UNPROVEN_LOCAL_HEAD','UNPROVEN_DIRTY_TREE','GIT_REMOTE_FAILURE','GIT_TIMEOUT','GIT_UNAVAILABLE','LOCAL_FILE_MISSING','ORIGIN_COVERAGE_MISSING','ORIGIN_BYTES_DIFFER'].includes(errorCode); const code=usage?EXIT.USAGE:degraded?EXIT.DEGRADED:EXIT.ERROR; const message={schemaVersion:1,kind:'lso_cli_error',error:{code:errorCode||'INTERNAL_ERROR',message:e.message},authority:'NON_AUTHORITATIVE_DIAGNOSTIC'}; if(process.argv.includes('--json')) process.stdout.write(json(message)); else process.stderr.write(`${errorCode||'ERROR'}: ${e.message}\\n`); process.exitCode=code; } }
 function __setGitSpawnSyncForTests(fn) { gitSpawnSync = fn || spawnSync; }
 module.exports={execute,init,doctor,status,contextView,findings,originVerify,validateConfig,validRemote,__setGitSpawnSyncForTests};

@@ -1,7 +1,7 @@
 {
   "name": "living-software-organism",
-  "version": "0.1.0-rc.4",
-  "description": "Keep a software project's identity, current state, health and recovery evidence with the project",
+  "version": "0.1.0-rc.6",
+  "description": "Give your software projects a memory of their own. Keep context, track dependencies and pick up where you left off across AI agents and sessions.",
   "license": "MIT",
   "main": "src/index.js",
   "type": "commonjs",

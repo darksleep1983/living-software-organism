@@ -198,6 +198,29 @@ class ContextTests(unittest.TestCase):
         self.assertTrue(any(item["source_path"] == self.old for item in query_index(corpus, "исторический красный цвет")["results"]))
         self.assertIn("VOLATILE_WITHOUT_FRESHNESS", {issue["code"] for issue in memory_doctor(self.root)["issues"]})
 
+    def test_hygiene_warnings_and_history_preservation(self):
+        status = self.root / ".project-corpus/state/STATUS.md"
+        clean = status.read_text(encoding="utf-8")
+        repeated = "The service configuration is a repeated synthetic observation."
+        dirty = clean.replace("Current color is blue.", "Current color is blue.\n" +
+                              repeated + "\n" + repeated + "\n" + ("x" * 12500))
+        status.write_text(dirty, encoding="utf-8")
+        before = status.read_bytes()
+        result = memory_doctor(self.root)
+        codes = {i["code"]: i["severity"] for i in result["issues"]}
+        self.assertEqual(codes["OVERSIZED_STATUS"], "WARN")
+        self.assertEqual(codes["DUPLICATE_MEMORY_ITEM"], "WARN")
+        self.assertTrue(result["non_authoritative"])
+        self.assertEqual(status.read_bytes(), before)
+        history = self.root / ".project-corpus/history/previous-baseline.md"
+        history.parent.mkdir(exist_ok=True)
+        history.write_bytes(before)
+        status.write_text(clean, encoding="utf-8")
+        self.assertNotIn("OVERSIZED_STATUS", {i["code"] for i in memory_doctor(self.root)["issues"]})
+        self.assertEqual(history.read_bytes(), before)
+        self.assertTrue(any(x["source_path"] == ".project-corpus/history/previous-baseline.md"
+                            for x in query_index(collect(self.root), "synthetic observation", limit=20)["results"]))
+
     def test_eval_top_source_and_source_specific_expectations(self):
         corpus = collect(self.root)
         case = {"query": "color", "expected_top_source_path": ".project-corpus/state/STATUS.md",

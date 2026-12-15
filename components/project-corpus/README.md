@@ -2,11 +2,10 @@
 
 [Русская версия](README.ru.md)
 
-[![CI](https://github.com/darksleep1983/project-corpus/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/darksleep1983/project-corpus/actions/workflows/test.yml)
-[![Docs build](https://github.com/darksleep1983/project-corpus/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/darksleep1983/project-corpus/actions/workflows/docs.yml)
+Part of [Living Software Organism](https://github.com/darksleep1983/living-software-organism). You can use the protocol on its own.
+
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-66d9c2)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/darksleep1983/project-corpus?display_name=tag&sort=semver)](https://github.com/darksleep1983/project-corpus/releases)
 [![PyPI](https://img.shields.io/pypi/v/project-corpus)](https://pypi.org/project/project-corpus/)
 [![Protocol 2.0](https://img.shields.io/badge/Protocol-2.0-66d9c2)](protocol/v2/README.md)
 
@@ -23,7 +22,8 @@ validation, controlled operations, audit and recovery, CLI tools, and stdio MCP.
 
 ## Start in three steps
 
-1. Download or clone this repository. Copy
+1. Download or clone Living Software Organism and change into
+   `components/project-corpus`. Copy the contents of
    [`templates/v2/minimal/`](templates/v2/minimal/) into the root of the
    project you want to carry across AI sessions:
 
@@ -90,13 +90,9 @@ source of truth.
 
 ## Relationship to higher-level systems
 
-Lifecycle, recovery, and orchestration architectures can use Project Corpus as
-a durable project-state foundation while keeping their own contracts and
-verification responsibilities. Living Software Organism (LSO) is one such
-higher-level architecture and reference direction. Project Corpus is not LSO;
-it is independently useful and does not require LSO, a Runtime, MCP, a database, or a
-specific AI vendor. This describes an architectural relationship; it does not
-claim that a public LSO package or repository is available.
+In Living Software Organism (LSO), Project Corpus stores the rules, decisions
+and current project state. LSO reads those records through an adapter and checks
+them for consistency. You can also work with the Markdown files in a text editor.
 
 ## Existing V1 projects
 
@@ -123,7 +119,7 @@ and [your-own-MCP](docs/access/own-mcp.md) guides, plus the
 Project Corpus Protocol is version 2.0. The optional Python Runtime is version
 2.2.0, supports Python 3.11+, and has no third-party runtime dependencies.
 Release history is in the [changelog](CHANGELOG.md). Questions and bug reports
-belong in [GitHub Issues](https://github.com/darksleep1983/project-corpus/issues);
+belong in [GitHub Issues](https://github.com/darksleep1983/living-software-organism/issues);
 do not post private Corpus contents or secrets.
 
 Project Corpus is free under the MIT license. Optional donations are described

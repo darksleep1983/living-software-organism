@@ -67,3 +67,22 @@ The embedded Project Corpus component retains its own MIT license and attributio
 ## CLOSE
 
 Fresh-check Git, tests and active continuity. Record direct evidence, current blockers and one exact next action. If no work remains, set local lifecycle PAUSED, Active Task NONE and next action NONE. Publication is never implied by CLOSE.
+
+## Local maintenance and evidence hygiene
+
+- Read optional owner-approved local maintenance instructions under the ignored
+  root .project-corpus/state/local-maintenance.md file when present. They apply only to this checkout
+  and never grant publication or wider authority.
+- Replace superseded current facts in STATUS; preserve earlier evidence in
+  scoped history or reports. Keep instructions concise and do not duplicate
+  project-specific rules globally. Fresh observations resolve factual drift,
+  not permission conflicts.
+- During changed work, checkpoint verified progress using the project's own
+  continuity mechanism. At task completion or handoff, perform its CLOSE before
+  the final report. Preserve partial or blocked outcomes; no implied Git action.
+- Separate structural consistency, configuration, running process, functional
+  acceptance and recovery evidence. Record exact checks and unrun scenarios.
+  A report or a structural PASS is not independent functional acceptance.
+- Keep local handoffs, machine paths, credentials and operational history out
+  of public diffs and packages. Review the complete scoped diff and release
+  artifacts before any separately authorized publication.

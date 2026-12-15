@@ -2,11 +2,10 @@
 
 [English version](README.md)
 
-[![CI](https://github.com/darksleep1983/project-corpus/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/darksleep1983/project-corpus/actions/workflows/test.yml)
-[![Docs build](https://github.com/darksleep1983/project-corpus/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/darksleep1983/project-corpus/actions/workflows/docs.yml)
+Часть [Living Software Organism](https://github.com/darksleep1983/living-software-organism). Протокол можно использовать отдельно.
+
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-66d9c2)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/darksleep1983/project-corpus?display_name=tag&sort=semver)](https://github.com/darksleep1983/project-corpus/releases)
 [![PyPI](https://img.shields.io/pypi/v/project-corpus)](https://pypi.org/project/project-corpus/)
 [![Protocol 2.0](https://img.shields.io/badge/Protocol-2.0-66d9c2)](protocol/v2/README.md)
 
@@ -24,7 +23,8 @@ Protocol полезен самостоятельно. Необязательны
 
 ## Начните за три шага
 
-1. Скачайте или клонируйте этот репозиторий. Скопируйте
+1. Скачайте Living Software Organism и перейдите в каталог
+   `components/project-corpus`. Скопируйте содержимое
    [`templates/v2/minimal/`](templates/v2/minimal/) в корень проекта, который
    вы хотите продолжать между AI-сессиями:
 
@@ -92,13 +92,9 @@ Runtime 2.2.0 также включает необязательный [Context 
 
 ## Связь с архитектурами более высокого уровня
 
-Lifecycle-, recovery- и orchestration-архитектуры могут использовать Project
-Corpus как долговременную основу состояния проекта, сохраняя собственные
-контракты и ответственность за проверку. Living Software Organism (LSO) — одно
-из таких направлений архитектуры и reference direction. Project Corpus полезен
-самостоятельно и не требует LSO, Runtime, MCP, базы данных или определённого
-поставщика ИИ. Здесь описана архитектурная связь; это не заявление о доступном
-публичном пакете или репозитории LSO. Project Corpus не является LSO.
+В Living Software Organism (LSO) Project Corpus хранит правила, решения и текущее
+состояние проекта. LSO читает их через адаптер и проверяет согласованность.
+Для работы с файлами Markdown достаточно текстового редактора.
 
 ## Существующие проекты V1
 
@@ -125,7 +121,7 @@ V2, не переписывая файлы V1. См. [обзор совмест�
 Project Corpus Protocol имеет версию 2.0. Необязательный Python Runtime имеет
 версию 2.2.0, поддерживает Python 3.11+ и не требует сторонних runtime-
 зависимостей. История релизов находится в [changelog](CHANGELOG.ru.md). Вопросы
-и сообщения об ошибках размещайте в [GitHub Issues](https://github.com/darksleep1983/project-corpus/issues);
+и сообщения об ошибках размещайте в [GitHub Issues](https://github.com/darksleep1983/living-software-organism/issues);
 не публикуйте содержимое личного Corpus или секреты.
 
 Project Corpus распространяется бесплатно по лицензии MIT. Добровольные

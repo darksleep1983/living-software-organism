@@ -12,12 +12,11 @@ action, and authority boundaries.
 
 No. Use a direct local folder or manual file uploads. MCP is optional.
 
-## Is Project Corpus the Living Software Organism?
+## How does Project Corpus fit into Living Software Organism?
 
-No. Project Corpus is an independently useful project-state Protocol and
-optional Runtime. Living Software Organism is a higher-level architecture and
-reference direction that can use Project Corpus as a foundation. Project
-Corpus does not require LSO.
+Living Software Organism includes Project Corpus for project records.
+You can use the Markdown protocol independently, without installing the LSO CLI
+or the Python Runtime.
 
 ## What is Context Intelligence?
 

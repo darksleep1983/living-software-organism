@@ -82,7 +82,7 @@ class BilingualTemplateTests(unittest.TestCase):
 
     def test_support_and_feedback_are_consistent(self):
         wallet = "UQBxFzfzrSZ15nDGIAU2R9FnX2Q_mbF7kyiSCeqGPmRN829P"
-        issues = "https://github.com/darksleep1983/project-corpus/issues"
+        issues = "https://github.com/darksleep1983/living-software-organism/issues"
 
         for support_file in ("SUPPORT.md", "SUPPORT.ru.md"):
             content = (self.root / support_file).read_text(encoding="utf-8")

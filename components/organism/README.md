@@ -1,19 +1,30 @@
 # Living Software Organism
 
-Living Software Organism (LSO) is a prerelease Node.js package for project-owned continuity, health checks and bounded recovery evidence across AI-assisted development sessions.
+**AI agents change. Your project remembers.**
+
+Leave the next developer or AI agent a clear starting point. Keep decisions and the next step in Markdown alongside your code. LSO checks those records and helps you see where to pick up.
+
+[Русская версия](README.ru.md) · [Workspace demo](docs/workspace.md) · [API](docs/api.md)
 
 ## Start here
 
-Requires Node.js 26+.
+Requires Node.js 26+ and npm. From your project directory, preview the setup.
 
 ```sh
-npm install living-software-organism@0.1.0-rc.4
+npm install living-software-organism
 npx lso init --dry-run
+```
+
+Review the plan before creating any files.
+
+```sh
 npx lso init --yes
 npx lso doctor
 ```
 
-The package is publicly available as `living-software-organism@0.1.0-rc.4`.
+This guide covers the prerelease `0.1.0-rc.6`. An unpinned npm install uses the registry default, which may differ.
+
+For example, record that offline search works with a populated index and that the empty-index case still needs a test. You or your agent write that handoff. The next agent can start with the missing test.
 
 For everyday use, you only need to understand four ideas:
 
@@ -23,6 +34,8 @@ For everyday use, you only need to understand four ideas:
 - **Recovery evidence**: what is actually verified about the declared project substrate.
 
 LSO does not become the owner of those facts. The consuming project remains authoritative.
+
+**Scope:** STABLE/PASS does not establish application behavior. Test actual scenarios and recovery separately; record what was not run.
 
 ## Minimal continuity
 
@@ -51,6 +64,10 @@ npx lso recover rehearse
 ```
 
 The CLI is read-only by default. `init` creates only the explicitly shown bootstrap paths after confirmation. Recovery rehearsal writes isolated evidence under the configured runtime and never authorizes live restore.
+
+## Multiple projects in one workspace
+
+The RC6 preview reads a local manifest, traces the impact of a dependency change, flags overlapping edit proposals and renders a navigable offline map. The [walkthrough](docs/workspace.md) uses a fictional two-host example. No network connection is needed.
 
 ## Programmatic API
 

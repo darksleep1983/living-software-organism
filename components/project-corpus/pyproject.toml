@@ -23,11 +23,11 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/darksleep1983/project-corpus"
-Documentation = "https://darksleep1983.github.io/project-corpus/"
-Repository = "https://github.com/darksleep1983/project-corpus"
-Issues = "https://github.com/darksleep1983/project-corpus/issues"
-Changelog = "https://github.com/darksleep1983/project-corpus/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/darksleep1983/living-software-organism/tree/main/components/project-corpus"
+Documentation = "https://github.com/darksleep1983/living-software-organism/blob/main/components/project-corpus/docs/index.md"
+Repository = "https://github.com/darksleep1983/living-software-organism"
+Issues = "https://github.com/darksleep1983/living-software-organism/issues"
+Changelog = "https://github.com/darksleep1983/living-software-organism/blob/main/components/project-corpus/CHANGELOG.md"
 
 [project.scripts]
 project-corpus = "project_corpus.cli:main"

@@ -1,109 +1,113 @@
-# Living Software Organism
+![Living Software Organism](docs/assets/banner.svg)
 
-[Русская версия](README.ru.md)
+# AI agents change. Your project remembers.
 
-**Keep a software project's identity, current state, health and recovery evidence with the project, not in one AI chat.**
+[Русская версия](README.ru.md) · [Quick start](docs/getting-started.md) · [Workspace demo](components/organism/docs/workspace.md) · [Architecture](docs/architecture.md)
 
-LSO is a small continuity and diagnostics layer for projects that move between Codex, Claude, Gemini, OpenHands or other replaceable agents. It does not try to become your coding agent. It keeps the project's own state readable and gives agents the same starting point.
+**Living Software Organism (LSO)** helps you pick up where you left off when you switch AI coding agents. Your project keeps its rules, decisions and next step in plain Markdown. A local command checks whether those records agree.
 
-## Start in a few minutes
+## One project, two sessions
 
-Requires Node.js 26+ and npm.
+Imagine you're building a reader with offline search. You finish one session in Codex and open the next in Claude.
+
+**Before you leave**, you or your agent update `.project-corpus/state/STATUS.md`. A useful handoff can be this short.
+
+> **Decision** — Keep search available offline. Use the local index.
+>
+> **Verified** — Search works with a populated index and no network.
+>
+> **Next** — Test the first launch with an empty index.
+
+**When you return**, give the next agent access to the same project and ask it to read `AGENTS.md`, `PROJECT.md` and `STATUS.md`, check the current files and try the empty-index case. It can start with a specific test, even in a fresh chat.
+
+You choose what to record. LSO doesn't read your chats or update the handoff automatically.
+
+## Try it in your project
+
+You'll need Node.js 26+ and npm. From your project directory, install the published package and preview the files it would create.
 
 ```sh
-npm install living-software-organism@0.1.0-rc.4
+npm install living-software-organism
 npx lso init --dry-run
+```
+
+Review the plan. If it looks right, create the files and run the first check.
+
+```sh
 npx lso init --yes
 npx lso doctor
 ```
 
-That is enough to start. Review the dry-run before applying it.
+Edit the generated project description and status to reflect your work. Run `npx lso status` for a summary. A healthy result means the project records agree. Run your application tests separately.
 
-`init` does not modify source code, install project dependencies, run your build, commit Git changes or publish anything.
+**Working from this repository?** The source candidate is `0.1.0-rc.6`. The registry may serve a different version. The demo below runs directly from this checkout.
 
-## The simple model
+## Explore a workspace
 
-For everyday use, think in four concepts:
+**What depends on `catalog`?** In this [fictional workspace](components/organism/examples/workspace/lso.workspace.json), each arrow points from a consumer to a resource it uses.
 
-| Concept | What it means |
-|---|---|
-| **Project identity** | What this project is, its rules and scope |
-| **Current state** | What is true now and what work is active |
-| **Health** | Whether the declared project state is coherent |
-| **Recovery evidence** | What can be verified about reconstructing the declared project substrate |
+![Reader optionally uses indexer and can launch preview. Indexer requires catalog. Preview uses catalog as a fallback. Notes stands alone.](docs/assets/workspace.svg)
 
-The project keeps its own continuity. AI models and executors are replaceable.
+<details>
+<summary><strong>See what a catalog outage could affect</strong></summary>
 
-### Minimal everyday continuity
+The indexer requires the catalog. The reader uses the indexer for an optional feature, so test that feature first. Preview uses the catalog as a fallback. Notes has no declared dependencies.
 
-The human-readable core is:
+The map shows what you declared. It cannot tell whether a service is currently running.
 
-```text
-AGENTS.md
-.project-corpus/state/PROJECT.md
-.project-corpus/state/STATUS.md
-```
+</details>
 
-A small machine-readable policy file and `lso.config.json` bind the tooling safely.
-
-You do **not** need to write a Task and Report for every tiny edit. Use durable Tasks/Reports when the project's own protocol requires them or when work is substantial, delegated, risky, resumable across sessions, or needs evidence that should outlive one chat.
-
-## What the main commands do
+Run these commands from the repository root with Node.js 26+. You don't need to install LSO.
 
 ```sh
-npx lso doctor
-npx lso status
-npx lso context --json
-npx lso recover plan
-npx lso recover rehearse
+node components/organism/cli.js workspace impact catalog components/organism/examples/workspace
+node components/organism/cli.js workspace map components/organism/examples/workspace > workspace-map.html
 ```
 
-- `doctor` checks project identity, continuity, health and recovery readiness without changing canonical files.
-- `status` gives a compact current snapshot.
-- `context --json` gives an agent bounded pointers and evidence. It does not replace reading project authority.
-- `recover plan` describes what is known, missing or still unproven.
-- `recover rehearse` verifies the declared substrate in isolation. It never authorizes a live restore.
+Open `workspace-map.html` in your browser. Select **catalog**, follow **indexer**, then **reader** to trace the dependency back to the app. The map works offline. Choose a different output filename if you want to keep an existing map.
 
-## Advanced architecture vocabulary
+The [Workspace preview](components/organism/docs/workspace.md) also flags overlapping edits that people or agents declare in the same manifest. It doesn't lock files or connect to other machines.
 
-The biological names are architecture vocabulary, not prerequisites for using LSO:
+## How it fits together
 
-| Architecture term | Plain engineering meaning |
-|---|---|
-| Homeostasis | Derived project health |
-| Immune Memory | Verified reusable lessons |
-| Metabolism | Resource budgets and observations |
-| Health History | Change-only health history |
-| Recovery Readiness | Evidence about declared recovery inputs |
-| Autophagy | Cleanup planning only |
-| Rebirth Capsule | Bounded reconstruction evidence |
-| Nervous System Tracing | Causal execution/evidence tracing |
-| Phenotype | Comparison of declared reproducible properties |
+![Project Corpus supplies project records to LSO through an adapter. Workspace reads a separate, optional manifest.](docs/assets/architecture.svg)
 
-Stable programmatic namespaces remain unchanged for compatibility. Experimental Organ Systems remain unversioned.
+[Project Corpus](components/project-corpus/README.md) is the project's memory. It works on its own. In the bundled setup, LSO reads those records through an adapter. Workspace takes its dependencies from a separate file.
 
-## What LSO deliberately does not do
+| What you want to know | Where to look |
+| --- | --- |
+| What rules apply here? | `AGENTS.md` |
+| What are we building and what must stay true? | `.project-corpus/state/PROJECT.md` |
+| What did we check and what's next? | `.project-corpus/state/STATUS.md` |
+| Where should an agent start reading? | `npx lso context --json` |
+| Do the project records agree? | `npx lso doctor` |
+| Which recovery inputs are missing? | `npx lso recover plan` |
 
-No autonomous repair, arbitrary shell execution, background daemon, implicit network access, deletion, live restore/overwrite, provider switching, billing or publication. Evidence does not grant authority.
+For longer work, keep task descriptions and verification reports when the project calls for them. The [agent workflow](docs/productization.md) covers the policy and configuration files.
 
-Only explicit `lso origin verify` contacts a declared Git origin. Successful source verification still does not prove full application reconstruction.
+## Checks and limits
 
-## Project Corpus relationship
+`npx lso recover rehearse` checks the declared recovery inputs in isolation. It leaves the live project in place. A successful rehearsal covers only the declared inputs.
 
-This repository includes Project Corpus as an independently usable Markdown-first continuity substrate. You can use Project Corpus alone, LSO with another explicit adapter, or the combined stack.
+LSO doesn't run a background service, repair code on its own, switch providers or publish anything. The explicit `lso origin verify` command contacts the configured Git origin. See [safety](components/organism/docs/safety.md) and [recovery](components/organism/docs/recovery.md).
 
-Package version `0.1.0-rc.4` is lifecycle metadata. Accepted LSO architecture remains v0.1-v0.7. Project Corpus remains Protocol 2.0 with optional Python Runtime 2.2.0.
+<details>
+<summary><strong>Build the candidate and run repository checks</strong></summary>
 
-## From a source checkout
+From the repository root, build a local package.
 
 ```sh
 npm pack ./components/organism --pack-destination .
-cd /path/to/your-project
-npm install --no-save /absolute/path/to/living-software-organism-0.1.0-rc.4.tgz
+```
+
+In a separate test project, replace the example path with the path to the archive.
+
+```sh
+npm install --no-save /absolute/path/to/living-software-organism-0.1.0-rc.6.tgz
 npx lso init --dry-run
 ```
 
-Repository checks:
+Run the following checks at the repository root. The full suite includes Python tests for Project Corpus.
 
 ```sh
 npm test
@@ -112,14 +116,10 @@ npm run demo
 npm run pack:organism
 ```
 
-## Documentation
+The [architecture guide](docs/architecture.md) covers LSO v0.1–v0.7 and the experimental systems. [Project Corpus](components/project-corpus/README.md) uses Protocol 2.0 and offers an optional Python Runtime 2.2.0. See the [API reference](components/organism/docs/api.md) for programmatic use.
 
-- [Getting started](docs/getting-started.md) · [Начало работы](docs/getting-started.ru.md)
-- [CLI and agent workflow](docs/productization.md) · [CLI и работа агентов](docs/productization.ru.md)
-- [Architecture](docs/architecture.md)
-- [Organism API](components/organism/docs/api.md)
-- [Safety](components/organism/docs/safety.md) · [Recovery](components/organism/docs/recovery.md)
+</details>
 
-## Licensing
+## License
 
-Living Software Organism uses the MIT License. The embedded Project Corpus component preserves its own MIT license and attribution. See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).
+Living Software Organism uses the [MIT License](LICENSE). Project Corpus retains its own MIT license and attribution. See [licensing details](LICENSING.md).

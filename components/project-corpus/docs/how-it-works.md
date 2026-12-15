@@ -37,7 +37,7 @@ that need them. MCP is one access method; it is not the source of authority.
 
 Existing V1 projects keep their original seven-file layout and supported access
 guides. Those filenames belong to V1; new projects should start with the
-[V2 minimal template](https://github.com/darksleep1983/project-corpus/tree/main/templates/v2/minimal)
+[V2 minimal template](https://github.com/darksleep1983/living-software-organism/tree/main/components/project-corpus/templates/v2/minimal)
 and
 [Quick Start](quickstart.md). The optional Runtime can plan migration read-only
 and publish a separate V2 destination without rewriting V1 files. See the

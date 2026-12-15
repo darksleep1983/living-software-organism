@@ -40,3 +40,5 @@ Memory Doctor checks index schema/staleness, missing sources, provenance, duplic
 `forbidden_scope_paths` checks that foreign or policy-denied fixture sources never enter the collected snapshot or either output. Cases without an explicit scope assertion report isolation as untested.
 
 The optional stdio MCP exposes `corpus.context_query`, `corpus.context_bundle`, `corpus.context_doctor`, and `corpus.candidate_validate` only when `corpus.context` is present in Runtime hard limits, external trust grant, project policy, and session subset. MCP builds an ephemeral in-memory view from current scoped sources; tool arguments contain no index or arbitrary path. Its doctor therefore checks current sources, while CLI doctor additionally compares a persisted index. Existing tools keep their contracts.
+
+Memory Doctor warnings are review signals, not semantic truth tests. In particular, oversized or duplicate current state should be reconciled under project authority, with old evidence retained in history. A clean doctor result does not verify application behavior.

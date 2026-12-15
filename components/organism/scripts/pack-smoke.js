@@ -6,7 +6,7 @@ function clean(p) {if(!fs.existsSync(p))return;const walk=d=>{for(const e of fs.
 try {
   const npmCli=process.env.npm_execpath;
   if(!npmCli) throw new Error('NPM_EXEC_PATH_UNAVAILABLE');
-  const output=run(process.execPath,[npmCli,'pack','--json','--pack-destination',workspace],packageRoot);const packed=JSON.parse(output)[0];assert.equal(packed.name,'living-software-organism');assert.equal(packed.version,'0.1.0-rc.4');assert(packed.files.some(x=>x.path==='cli.js'));assert(packed.files.some(x=>x.path==='templates/v2/minimal/.project-corpus/state/PROJECT.md'));const tarball=path.join(workspace,packed.filename);assert(fs.existsSync(tarball));
+  const output=run(process.execPath,[npmCli,'pack','--json','--pack-destination',workspace],packageRoot);const packed=JSON.parse(output)[0];assert.equal(packed.name,'living-software-organism');assert.equal(packed.version,'0.1.0-rc.6');assert(packed.files.some(x=>x.path==='cli.js'));assert(packed.files.some(x=>x.path==='templates/v2/minimal/.project-corpus/state/PROJECT.md'));const tarball=path.join(workspace,packed.filename);assert(fs.existsSync(tarball));
   run(process.execPath,[npmCli,'install','--offline','--ignore-scripts','--no-audit','--no-fund',tarball],consumer);
   const entry=path.join(consumer,'node_modules','living-software-organism','cli.js');assert(fs.existsSync(entry));
   // Exercise npm's installed executable shim, including Windows Node dispatch.
@@ -15,6 +15,12 @@ try {
   const npxCli=path.join(path.dirname(npmCli),'npx-cli.js');assert(fs.existsSync(npxCli));
   const invoke=args=>run(process.execPath,[npxCli,'--offline','--no-install','lso',...args],consumer);
   assert(invoke(['--help']).includes('Usage: lso'));
+  const sample=path.join(path.dirname(entry),'examples','workspace');
+  const check=JSON.parse(invoke(['workspace','check',sample,'--json']));
+  assert.equal(check.result,'OK');
+  const impact=JSON.parse(invoke(['workspace','impact','catalog',sample,'--json']));
+  assert(impact.paths.some(p=>p.id==='reader' && p.conditional));
+  assert(invoke(['workspace','map',sample]).includes('href="#n-reader"'));
   const project=path.join(workspace,'consumer-project');fs.mkdirSync(project);fs.writeFileSync(path.join(project,'package.json'),'{}');
   const dry=JSON.parse(invoke(['init',project,'--dry-run','--json']));assert.equal(dry.result,'NOT_APPLIED');assert(!fs.existsSync(path.join(project,'lso.config.json')));
   const applied=JSON.parse(invoke(['init',project,'--yes','--json']));assert.equal(applied.result,'INITIALIZED');

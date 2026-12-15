@@ -30,6 +30,6 @@ UQBxFzfzrSZ15nDGIAU2R9FnX2Q_mbF7kyiSCeqGPmRN829P
 ## Обратная связь
 
 Для сообщений об ошибках, вопросов по установке и предложений используйте
-[GitHub Issues](https://github.com/darksleep1983/project-corpus/issues).
+[GitHub Issues](https://github.com/darksleep1983/living-software-organism/issues).
 Сначала проверьте существующие Issues и никогда не публикуйте пароли, токены,
 приватные ключи, seed-фразы, содержимое личного Corpus и другие секреты.

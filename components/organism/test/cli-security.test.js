@@ -7,8 +7,7 @@ const {test, after} = require('node:test');
 const assert = require('node:assert/strict');
 const cli = require('../cli');
 
-const runtimeBase = path.resolve(__dirname, '../../../.lso-runtime/cli-security-tests');
-fs.mkdirSync(runtimeBase, {recursive:true});
+const runtimeBase = fs.mkdtempSync(path.join(os.tmpdir(), 'lso-cli-security-suite-'));
 function temp(prefix) {
   return fs.mkdtempSync(path.join(runtimeBase, prefix));
 }

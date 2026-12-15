@@ -14,3 +14,10 @@ Cold-start order:
 
 Resolve conflicts using `protocol/v2/authority.md`. Treat history and generated
 views as lower-authority context.
+
+Maintenance: replace stale current facts in STATUS and preserve prior evidence
+in history. Prefer updating an existing instruction to adding a duplicate.
+Checkpoint verified progress and close completed changed work using the
+project's local procedure. Record the scope and date of each check; structural
+consistency is not application acceptance. Keep untested scenarios explicit.
+These are workflow guidelines, not additional required files or Runtime authority.

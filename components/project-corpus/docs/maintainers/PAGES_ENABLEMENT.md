@@ -1,15 +1,13 @@
-# GitHub Pages deployment
+# Building the documentation
 
-The documentation site is published at:
+The [Living Software Organism workflow](https://github.com/darksleep1983/living-software-organism/blob/main/.github/workflows/ci.yml) runs the `corpus-docs` check on pushes and pull requests. It builds the documentation without deploying a website.
 
-```text
-https://darksleep1983.github.io/project-corpus/
+Run the same check in a Python environment from the repository root.
+
+```sh
+cd components/project-corpus
+python -m pip install -r docs/requirements.txt
+python -m mkdocs build --strict
 ```
 
-The active [documentation workflow](https://github.com/darksleep1983/project-corpus/blob/main/.github/workflows/docs.yml) builds
-the site with `mkdocs build --strict` and deploys the Pages artifact from
-`main`. Pull requests build and validate the site without deploying it. The
-workflow grants Pages deployment permissions only to its deploy job.
-
-Any future change to Pages settings or deployment permissions remains an
-owner-controlled repository action.
+Read the [guide](../index.md) in the repository or open the local build in `site/`.

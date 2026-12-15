@@ -11,5 +11,5 @@ In controlled Runtime modes, effective authority is the intersection of:
 
 The project keeps a logical identity, not a machine-specific physical root.
 That distinction lets Markdown travel without carrying a hidden filesystem grant.
-Read the [authority specification](https://github.com/darksleep1983/project-corpus/blob/main/protocol/v2/authority.md)
+Read the [authority specification](https://github.com/darksleep1983/living-software-organism/blob/main/components/project-corpus/protocol/v2/authority.md)
 for the normative model.

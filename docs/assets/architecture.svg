@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="314" viewBox="0 0 1000 314" role="img" aria-labelledby="title">
+<title id="title">LSO architecture</title>
+<rect width="100%" height="100%" rx="18" fill="#0b172a"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<rect x="38" y="27" width="340" height="104" rx="14" fill="#14253d" stroke="#6ff0ce" stroke-width="1.7"/>
+<text x="208" y="77" font-size="27" fill="#6ff0ce" font-weight="bold">Project Corpus</text>
+<text x="208" y="106" font-size="21" fill="#eff6ff">rules and project state</text>
+<rect x="622" y="27" width="340" height="104" rx="14" fill="#14253d" stroke="#89cfff" stroke-width="1.7"/>
+<text x="792" y="77" font-size="27" fill="#89cfff" font-weight="bold">LSO Core</text>
+<text x="792" y="106" font-size="21" fill="#eff6ff">project checks</text>
+<rect x="38" y="183" width="340" height="104" rx="14" fill="#14253d" stroke="#c2abff" stroke-width="1.7"/>
+<text x="208" y="233" font-size="27" fill="#c2abff" font-weight="bold">lso.workspace.json</text>
+<text x="208" y="262" font-size="21" fill="#eff6ff">declared dependencies</text>
+<rect x="622" y="183" width="340" height="104" rx="14" fill="#14253d" stroke="#c2abff" stroke-width="1.7"/>
+<text x="792" y="233" font-size="27" fill="#c2abff" font-weight="bold">Workspace</text>
+<text x="792" y="262" font-size="21" fill="#eff6ff">map and impact analysis</text>
+<path d="M378 90h235" stroke="#6ff0ce" stroke-width="3"/><path d="M608 82l14 8 -14 8Z" fill="#6ff0ce"/>
+<path d="M378 246h235" stroke="#c2abff" stroke-width="3" stroke-dasharray="7 6"/><path d="M608 238l14 8 -14 8Z" fill="#c2abff"/>
+<text x="500" y="71" font-size="23" fill="#6ff0ce">via adapter</text>
+<text x="500" y="227" font-size="23" fill="#c2abff">optional</text>
+</g></svg>

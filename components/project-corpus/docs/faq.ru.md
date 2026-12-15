@@ -13,12 +13,11 @@
 Нет. Используйте прямую локальную папку или ручную загрузку файлов. MCP
 необязателен.
 
-## Является ли Project Corpus системой Living Software Organism?
+## Как Project Corpus связан с Living Software Organism?
 
-Нет. Project Corpus — самостоятельно полезный Protocol состояния проекта и
-необязательный Runtime. Living Software Organism — архитектура более высокого
-уровня и reference direction, который может использовать Project Corpus как
-основу. Project Corpus не требует LSO.
+Project Corpus входит в состав Living Software Organism и хранит состояние
+проекта. Можно использовать только протокол Markdown. Установка LSO и среды
+выполнения Python для этого не нужна.
 
 ## Что такое Context Intelligence?
 

@@ -27,7 +27,7 @@ run('Project Corpus tests', python, ['-m','unittest','discover','-s','tests','-v
   PYTHONPATH: path.join(corpus, 'src')
 });
 
-for (const file of ['context.test.js','recovery.test.js','stable.test.js','experimental.test.js','cli.test.js']) {
+for (const file of ['context.test.js','recovery.test.js','stable.test.js','experimental.test.js','cli.test.js','cli-security.test.js','hardening.test.js','workspace.test.js']) {
   run('Organism ' + file, process.execPath, [path.join('test', file)], organism);
 }
 

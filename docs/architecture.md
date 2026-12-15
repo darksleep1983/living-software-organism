@@ -1,41 +1,14 @@
 # Architecture
 
-Living Software Organism has a simple public model and a richer internal architecture.
-
 ## Public model
 
-A project owns four things that matter to everyday users:
+The project owns its rules, decisions and current state. People and AI agents can read the same records across sessions. LSO checks them and reports which recovery inputs it could verify.
 
-```text
-Project identity
-      |
-Current state / continuity
-      |
-Fresh health checks
-      |
-Recovery evidence
-```
-
-The project remains the source of truth. AI models, providers and executors are replaceable clients of that state.
+![Project Corpus supplies LSO with project records through an adapter. Workspace uses an optional manifest.](assets/architecture.svg)
 
 ## Two implementation layers
 
-```text
-software project
-      |
-      v
-Project Corpus
-identity / current state / authority / continuity
-      |
-      | explicit adapter
-      v
-LSO Core
-health / supervised intent / history / recovery evidence
-      |
-      v
-Experimental contracts
-cleanup planning / tracing / reconstruction evidence / supervision
-```
+The bundled adapter reads the project records. LSO Core derives health, history and recovery results from those records. Experimental modules can use these results for tracing, supervision and cleanup planning. The optional Workspace view has its own input.
 
 ### Project Corpus
 
@@ -90,9 +63,13 @@ These names remain in stable APIs where already public. The CLI and first-contac
 2. **LSO with another adapter**: health/recovery contracts over another explicit project-owned substrate.
 3. **Project Corpus + LSO**: the bundled complete stack.
 
+## Workspace preview
+
+A read-only CLI projection over an explicit manifest connects logical project, tool and service IDs. Cross-host links are declarations. Only the manifest is read. No remote authority, runtime health, locking or recovery evidence is inferred from it. This optional view adds no required Project Corpus files and does not change stable LSO contracts. See the [workspace guide](../components/organism/docs/workspace.md).
+
 ## Version boundaries
 
-- Public package: `living-software-organism@0.1.0-rc.4`
+- Source candidate: `living-software-organism@0.1.0-rc.6` (publication is separate)
 - Accepted LSO architecture: v0.1-v0.7
 - Experimental Organ Systems: unversioned
 - Project Corpus: Protocol 2.0

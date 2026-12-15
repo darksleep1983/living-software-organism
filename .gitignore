@@ -1,4 +1,6 @@
 /.project-corpus/
+/HANDOFF.md
+/CHECKPOINT.md
 .lso-runtime/
 node_modules/
 coverage/
@@ -13,3 +15,8 @@ site/
 build/
 dist/
 *.egg-info/
+
+# Local projections and transient continuity state
+/lso.workspace.json
+/workspace-map.html
+/.project-continuity.lock

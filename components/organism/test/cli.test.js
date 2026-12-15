@@ -56,6 +56,8 @@ try {
   assert.match(healthyDoctor.stdout,/Project identity:\s+HEALTHY/);
   assert.match(healthyDoctor.stdout,/Current continuity:\s+HEALTHY/);
   assert.match(healthyDoctor.stdout,/Health:\s+STABLE/);
+  assert.match(healthyDoctor.stdout,/application behavior was not tested/);
+  assert.match(run(['status',project],project).stdout,/application behavior was not tested/);
   assert.match(healthyDoctor.stdout,/Recovery evidence:\s+READY/);
   assert.doesNotMatch(healthyDoctor.stdout,/Homeostasis:|Phenotype:/);
   assert.doesNotMatch(healthyDoctor.stdout,/are missing|do not agree|Task declared in STATUS.md is missing/);

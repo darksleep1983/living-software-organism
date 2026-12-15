@@ -9,7 +9,7 @@ You do not need the biological vocabulary to use the CLI.
 Once per project:
 
 ```sh
-npm install living-software-organism@0.1.0-rc.4
+npm install living-software-organism
 npx lso init --dry-run
 npx lso init --yes
 ```
@@ -22,6 +22,14 @@ Then, for normal work:
 4. Use `lso doctor` or `lso status` as a fresh consistency check.
 
 A Task/Report is **not** required for every tiny change by LSO itself. Use one when the local project protocol requires it or the work is substantial, delegated, risky, resumable, or needs durable verification.
+
+## Continuity hygiene and evidence boundaries
+
+- START: read current AGENTS, PROJECT and STATUS; treat a handoff/checkpoint as a pointer, not authority. Recheck volatile facts directly.
+- Checkpoint verified changes during work; CLOSE completed changed work or a handoff before the final report. Use the project's own mechanism, without requiring a new service or file format. Preserve open work and an exact next action.
+- Replace superseded current claims in STATUS instead of appending contradictory versions. Preserve earlier evidence in reports/history; never discard unknown state. Add AGENTS rules only for demonstrated gaps; prefer replacement over duplication.
+- PASS/STABLE describe consistency of declared project substrate, not application behavior. Record configuration, running process, functional scenarios and recovery separately with dated evidence. NOT_RUN/PARTIAL are not DONE; self-check is not independent acceptance.
+- Optional Memory Doctor flags bounded drift signals; it cannot prove the truth of every statement or automatically repair authority.
 
 ## Human-facing commands
 
@@ -85,6 +93,6 @@ These names are advanced architecture vocabulary. They are not required for the 
 
 LSO does not automatically repair, dispatch work, execute arbitrary shell commands, run a daemon, delete files, restore live state, switch providers, spend money or publish. `origin verify` is the only explicit network verifier in the CLI.
 
-Package `0.1.0-rc.4` is a prerelease. Architecture remains v0.1-v0.7; experimental Organ Systems remain unversioned; Project Corpus remains Protocol 2.0 with optional Runtime 2.2.0.
+Package `0.1.0-rc.6` is a prerelease. Architecture remains v0.1-v0.7; experimental Organ Systems remain unversioned; Project Corpus remains Protocol 2.0 with optional Runtime 2.2.0.
 
 See [Getting started](getting-started.md), [architecture](architecture.md), [safety](../components/organism/docs/safety.md), and [recovery](../components/organism/docs/recovery.md).

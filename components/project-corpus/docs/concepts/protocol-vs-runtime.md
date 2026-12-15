@@ -14,14 +14,9 @@ and qualified local filesystems.
 
 ## Higher-level architectures
 
-Project Corpus provides durable project-owned identity and continuity. Lifecycle,
-recovery and orchestration frameworks can consume that substrate without becoming
-Protocol authority. Living Software Organism is a higher-level architecture and
-reference direction of this kind, not a required Project Corpus dependency or a
-claim that a public LSO repository/package exists. Organism functions and recovery
-execution contracts belong to their own layer. Manual Markdown operation remains
-independently useful without Runtime, MCP, a server or database.
+Living Software Organism includes Project Corpus and uses its records through
+an adapter. The project owns its decisions. LSO reports consistency and
+recovery information. The Markdown protocol works independently of the LSO CLI
+and the optional Python Runtime.
 
-The same boundary is explained in the English `README.md` and
-Russian `README.ru.md` at the repository root. No Protocol or package version changes follow
-from this non-normative clarification.
+See the [component overview](../index.md) for examples.

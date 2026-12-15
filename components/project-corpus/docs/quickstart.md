@@ -3,9 +3,10 @@
 The strongest property of Project Corpus is that the Protocol works without the
 Runtime or MCP. Use this manual V2 path first.
 
-1. Clone or download the repository.
+1. Clone or download Living Software Organism. From its root, run
+   `cd components/project-corpus`.
 2. Copy the contents of
-   [`templates/v2/minimal/`](https://github.com/darksleep1983/project-corpus/tree/main/templates/v2/minimal)
+   [`templates/v2/minimal/`](https://github.com/darksleep1983/living-software-organism/tree/main/components/project-corpus/templates/v2/minimal)
    into the root of the project you want to carry forward.
 
    ```sh

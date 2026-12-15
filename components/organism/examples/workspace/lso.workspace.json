@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {"id": "reader", "host": "desktop", "kind": "project"},
+    {"id": "indexer", "host": "worker", "kind": "service"},
+    {"id": "catalog", "host": "worker", "kind": "service"},
+    {"id": "preview", "host": "desktop", "kind": "tool"},
+    {"id": "notes", "host": "desktop", "kind": "project", "standalone": true}
+  ],
+  "links": [
+    {"from": "reader", "to": "indexer", "type": "optional"},
+    {"from": "indexer", "to": "catalog", "type": "required"},
+    {"from": "reader", "to": "preview", "type": "activation"},
+    {"from": "preview", "to": "catalog", "type": "fallback"}
+  ],
+  "claims": [
+    {"node": "reader", "owner": "editor", "scope": "src/ui"},
+    {"node": "reader", "owner": "reviewer", "scope": "docs"}
+  ]
+}
