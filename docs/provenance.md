@@ -20,7 +20,7 @@ Its accepted v0.1-v0.7 contracts and experimental unversioned Organ Systems were
 
 ## Unified publication
 
-The initial accepted public publication baseline for the unified repository was:
+The following commit corresponds to the initial accepted publication in the sanitized history. Commit identifiers changed when author metadata and private scanner terms were removed.
 
 c28648ec69f589615136e3c9e8b8caf9d1968e46
 

@@ -36,6 +36,7 @@ run('Productization demo', process.execPath, [path.join('examples','productizati
 run('Local npm-pack consumer smoke', process.execPath, [path.join('scripts','pack-smoke.js')], organism);
 run('Organism static checks', process.execPath, [path.join('scripts','check.js')], organism);
 run('Full-stack integration', process.execPath, [path.join('examples','full-stack','smoke.js')], root);
+run('Privacy tests', process.execPath, ['--test',path.join('test','privacy.test.js')], root);
 run('Unified repository checks', process.execPath, [path.join('tools','check.js')], root);
 
 console.log('\nUNIFIED_VERIFY_PASS');
