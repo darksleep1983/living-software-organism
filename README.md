@@ -2,7 +2,7 @@
 
 # AI agents change. Your project remembers.
 
-[Русская версия](README.ru.md) · [Quick start](docs/getting-started.md) · [Five-minute walkthrough](docs/handoff-walkthrough.md) · [Workspace demo](components/organism/docs/workspace.md) · [Architecture](docs/architecture.md)
+[Русская версия](README.ru.md) · [Quick start](docs/getting-started.md) · [Five-minute walkthrough](docs/handoff-walkthrough.md) · [Workspace demo](components/organism/docs/workspace.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
 **Living Software Organism (LSO)** helps you pick up where you left off when you switch AI coding agents. Your project keeps its rules, decisions and next step in plain Markdown. A local command checks whether those records agree.
 

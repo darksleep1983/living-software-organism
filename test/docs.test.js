@@ -36,7 +36,8 @@ const pairs = [
   ['docs/productization.md', 'docs/productization.ru.md'],
   ['docs/handoff-walkthrough.md', 'docs/handoff-walkthrough.ru.md'],
   ['components/organism/README.md', 'components/organism/README.ru.md'],
-  ['components/organism/docs/workspace.md', 'components/organism/docs/workspace.ru.md']
+  ['components/organism/docs/workspace.md', 'components/organism/docs/workspace.ru.md'],
+  ['CHANGELOG.md', 'CHANGELOG.ru.md']
 ];
 
 test('English and Russian guides keep the same heading structure', () => {
@@ -63,15 +64,27 @@ test('public guides point to the five-minute two-agent walkthrough', () => {
   assert.match(walkthrough, /do not claim checks you did not run/i);
 });
 
-test('superseded claims and registry install paths are removed from active guides', () => {
-  const guides = new Set(pairs.flat());
-  for (const file of markdownFiles().filter(rel => !rel.startsWith('components/project-corpus/'))) {
+test('superseded claims are removed and every public Markdown file is free of registry install references', () => {
+  const all = markdownFiles();
+  for (const file of all) {
+    assert(!/\b(?:npm|npx|npmjs)(?:\b|\.)/i.test(read(file)), file + ' must not mention a registry install path');
+  }
+  for (const file of all.filter(rel => !rel.startsWith('components/project-corpus/'))) {
     const text = read(file);
     assert.doesNotMatch(text, /RC6 preview/i, file + ' contains a superseded RC name');
     assert.doesNotMatch(text, /Memory Doctor/i, file + ' mentions a removed private component');
   }
-  for (const file of guides) {
-    assert(!/\b(?:npm|npx|npmjs)(?:\b|\.)/i.test(read(file)), file + ' must not advertise a registry install path');
+});
+
+
+test('package and public documentation versions are synchronized', () => {
+  const version = JSON.parse(read('components/organism/package.json')).version;
+  assert.match(version, /^0\.1\.0-rc\.\d+$/);
+  for (const file of ['docs/getting-started.md', 'docs/getting-started.ru.md', 'docs/productization.md', 'docs/productization.ru.md', 'docs/architecture.md', 'CHANGELOG.md', 'CHANGELOG.ru.md', 'tools/check.js', 'components/organism/scripts/check.js']) {
+    assert(read(file).includes(version), file + ' must reference the package version ' + version);
+  }
+  for (const file of ['docs/getting-started.md', 'docs/getting-started.ru.md', 'docs/productization.md', 'docs/productization.ru.md', 'docs/architecture.md']) {
+    assert(!read(file).includes('0.1.0-rc.8'), file + ' still names the previous candidate as current');
   }
 });
 

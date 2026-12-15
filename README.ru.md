@@ -2,7 +2,7 @@
 
 # ИИ-агенты меняются. Твой проект помнит.
 
-[English](README.md) · [Быстрый старт](docs/getting-started.ru.md) · [Знакомство за пять минут](docs/handoff-walkthrough.ru.md) · [Пример Workspace](components/organism/docs/workspace.ru.md) · [Архитектура](docs/architecture.md)
+[English](README.md) · [Быстрый старт](docs/getting-started.ru.md) · [Знакомство за пять минут](docs/handoff-walkthrough.ru.md) · [Пример Workspace](components/organism/docs/workspace.ru.md) · [Архитектура](docs/architecture.md) · [История изменений](CHANGELOG.ru.md)
 
 **Living Software Organism (LSO)** помогает продолжить работу с другим ИИ-агентом без долгого пересказа прошлой беседы. Правила проекта, принятые решения и следующий шаг хранятся рядом с кодом в обычных файлах Markdown. Одной командой можно проверить, согласуются ли эти записи между собой.
 

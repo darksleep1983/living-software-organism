@@ -65,3 +65,41 @@ test('commit message and shallow repository checks', t => {
   fs.writeFileSync(path.join(dir, '.git', 'shallow'), git(dir, 'rev-parse', 'HEAD') + '\n');
   assert.throws(() => checkCommits(dir, env), /CI_SHALLOW_REPOSITORY/);
 });
+
+test('pull_request verifies the PR head commit with the same full-history rules', t => {
+  const dir = temp(t); git(dir, 'init', '-q'); git(dir, 'config', 'user.name', 'Test'); git(dir, 'config', 'user.email', 'test@example.com');
+  write(dir, 'a', 'base'); git(dir, 'add', 'a'); git(dir, 'commit', '-qm', 'base');
+  write(dir, 'a', 'pr change'); git(dir, 'commit', '-qam', 'pull request change');
+  const event = path.join(dir, 'event.json');
+  const env = {GITHUB_ACTIONS:'true', GITHUB_EVENT_NAME:'pull_request', GITHUB_EVENT_PATH:event};
+  fs.writeFileSync(event, JSON.stringify({pull_request:{head:{sha:git(dir, 'rev-parse', 'HEAD')}}}));
+  assert.deepEqual(checkCommits(dir, env), {checked:2, failures:0});
+  git(dir, 'config', 'user.email', 'test@' + 'invalid.test'); write(dir, 'a', 'bad author'); git(dir, 'commit', '-qam', 'bad author');
+  fs.writeFileSync(event, JSON.stringify({pull_request:{head:{sha:git(dir, 'rev-parse', 'HEAD')}}}));
+  assert.deepEqual(checkCommits(dir, env), {checked:3, failures:1});
+});
+
+test('workflow_dispatch checks GITHUB_SHA without an event payload and applies the same rules', t => {
+  const dir = temp(t); git(dir, 'init', '-q'); git(dir, 'config', 'user.name', 'Test'); git(dir, 'config', 'user.email', 'test@example.com');
+  write(dir, 'a', 'clean'); git(dir, 'add', 'a'); git(dir, 'commit', '-qm', 'clean');
+  const head = git(dir, 'rev-parse', 'HEAD');
+  const event = path.join(dir, 'event.json');
+  const env = {GITHUB_ACTIONS:'true', GITHUB_EVENT_NAME:'workflow_dispatch', GITHUB_SHA:head, GITHUB_EVENT_PATH:event};
+  assert.deepEqual(checkCommits(dir, env), {checked:1, failures:0});
+  // A manual run must not depend on a push/pull_request JSON payload.
+  assert.equal(fs.existsSync(event), false);
+  fs.writeFileSync(event, '{}');
+  assert.deepEqual(checkCommits(dir, env), {checked:1, failures:0});
+  // Commit messages are still scanned with the same rules as push and pull_request.
+  const privateIp = '192.168.' + '1.50';
+  write(dir, 'a', 'changed'); git(dir, 'commit', '-qam', 'deploy ' + privateIp);
+  const badHead = git(dir, 'rev-parse', 'HEAD');
+  assert.deepEqual(checkCommits(dir, {...env, GITHUB_SHA:badHead}), {checked:2, failures:1});
+  // A bad author identity on HEAD fails as well.
+  git(dir, 'config', 'user.email', 'test@' + 'invalid.test'); write(dir, 'a', 'bad author'); git(dir, 'commit', '-qam', 'bad author');
+  assert.deepEqual(checkCommits(dir, {...env, GITHUB_SHA:git(dir, 'rev-parse', 'HEAD')}), {checked:3, failures:2});
+  for (const bad of [undefined, '', 'a'.repeat(39), '0'.repeat(40), 'g'.repeat(40)]) {
+    assert.throws(() => checkCommits(dir, {...env, GITHUB_SHA:bad}), /CI_HEAD_UNAVAILABLE/);
+  }
+  assert.throws(() => checkCommits(dir, {GITHUB_ACTIONS:'true', GITHUB_EVENT_NAME:'workflow_run', GITHUB_SHA:badHead}), /CI_EVENT_UNSUPPORTED/);
+});

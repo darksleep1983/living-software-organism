@@ -32,7 +32,7 @@ Subsequent documentation commits may advance main beyond that publication-baseli
 
 The public history was rewritten once during publication to remove author metadata and private scanner terms; commit identifiers changed. GitHub and third-party mirrors can keep serving previously cached commit objects under old identifiers. Those historical objects are outside the guarantees of the current tree, may contain metadata that is no longer present here, and should not be treated as private. This repository does not promise to erase remote caches and does not rewrite history again automatically.
 
-Only the current `main` tree and GitHub Releases source archives are supported public surfaces. The npm registry is not a supported distribution channel for Living Software Organism; any earlier registry packages are unmaintained historical artifacts. Do not report secrets or personal data in public issues.
+Only the current `main` tree and GitHub Releases source archives are supported public surfaces and the only supported distribution channel. Do not report secrets or personal data in public issues.
 
 ## What provenance proves and does not prove
 

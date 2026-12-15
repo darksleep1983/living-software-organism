@@ -81,11 +81,15 @@ function allowedEmail(value) {
 function checkCommits(root, env = process.env) {
   if (env.GITHUB_ACTIONS !== 'true') return { skipped: true };
   if (!hasGit(root)) throw new Error('CI_GIT_REQUIRED');
-  const event = JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, 'utf8'));
   let head;
-  if (env.GITHUB_EVENT_NAME === 'push') head = event.after;
-  else if (env.GITHUB_EVENT_NAME === 'pull_request') head = event.pull_request.head.sha;
-  else throw new Error('CI_EVENT_UNSUPPORTED');
+  if (env.GITHUB_EVENT_NAME === 'push' || env.GITHUB_EVENT_NAME === 'pull_request') {
+    const event = JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, 'utf8'));
+    if (env.GITHUB_EVENT_NAME === 'push') head = event.after;
+    else head = event.pull_request.head.sha;
+  } else if (env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+    // Manual runs do not provide a push/PR checkout payload; GITHUB_SHA is the selected commit.
+    head = env.GITHUB_SHA;
+  } else throw new Error('CI_EVENT_UNSUPPORTED');
   if (typeof head !== 'string' || !/^[a-f0-9]{40}$/i.test(head) || /^0+$/.test(head)) throw new Error('CI_HEAD_UNAVAILABLE');
   if (git(root, ['rev-parse', '--is-shallow-repository']).trim() !== 'false') throw new Error('CI_SHALLOW_REPOSITORY');
   const log = git(root, ['log', '--format=%ae%n%ce%n%B%x00', head]);
