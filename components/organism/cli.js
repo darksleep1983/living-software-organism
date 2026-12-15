@@ -153,7 +153,10 @@ function confirm(plan) {
   const n = fs.readSync(0, bytes, 0, bytes.length, null);
   return /^y(?:es)?$/i.test(bytes.subarray(0, n).toString('utf8').trim());
 }
-function slug(s) { return (s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'-').replace(/^[^A-Za-z0-9]+/,'').slice(0,128) || 'project'); }
+function slug(s) {
+  const id = s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9._-]+/g,'-').replace(/^[^a-z0-9]+/,'').slice(0,64);
+  return id.length >= 3 ? id : (id ? id + '-project' : 'project');
+}
 function humanize(s) { return s.replace(/[-_.]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()); }
 function assess(root) {
   const c=loadConfig(root,true);

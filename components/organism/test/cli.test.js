@@ -18,6 +18,24 @@ const base=temp();
 try {
   const project=path.join(base,'consumer');fs.mkdirSync(project);fs.writeFileSync(path.join(project,'package.json'),'{}');
 
+  // New identifiers satisfy the Corpus V2 grammar on Windows and POSIX.
+  for (const [name, expected] of [['Example Project','example-project'], ['A','a-project'], ['___','project'], ['X'.repeat(80),'x'.repeat(64)]]) {
+    const dir=path.join(base,name);fs.mkdirSync(dir);
+    const dry=run(['init',dir,'--dry-run','--json'],dir);assert.equal(dry.status,0,dry.stderr);
+    assert.equal(JSON.parse(dry.stdout).projectId,expected);
+    const created=run(['init',dir,'--yes','--json'],dir);assert.equal(created.status,0,created.stderr);
+    assert.equal(JSON.parse(created.stdout).projectId,expected);
+    const doctor=run(['doctor',dir,'--json'],dir);assert.equal(doctor.status,0,doctor.stderr);
+    assert.equal(JSON.parse(doctor.stdout).project.id,expected);
+  }
+  // Existing valid metadata remains authoritative after a directory rename.
+  const before=path.join(base,'Example Project'), after=path.join(base,'Renamed Project');
+  const metadata=fs.readFileSync(path.join(before,'.project-corpus/state/PROJECT.md'));
+  fs.renameSync(before,after);
+  const again=run(['init',after,'--yes','--json'],after);assert.equal(again.status,0,again.stderr);
+  assert.equal(JSON.parse(again.stdout).projectId,'example-project');
+  assert.deepEqual(fs.readFileSync(path.join(after,'.project-corpus/state/PROJECT.md')),metadata);
+
   // Interactive init decision path: explicit no is write-free; explicit yes applies exactly the plan.
   const interactive=path.join(base,'interactive');fs.mkdirSync(interactive);fs.writeFileSync(path.join(interactive,'package.json'),'{}');
   let interactiveResult=cli.init(interactive,{json:false,yes:false,dry:false},()=>false);
