@@ -42,13 +42,14 @@ const specs=names.map(path=>({path,sha256:crypto.createHash('sha256').update(fs.
 process.stdout.write(JSON.stringify(require(modulePath).decisions(root,specs)));"""
         for case in cases:
             with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp)
+                root = Path(tmp).resolve()
                 data = []
                 for i, raw in enumerate(case):
                     name = f"{i:02}.md"
                     (root / name).write_bytes(raw)
                     data.append((name, hashlib.sha256(raw).hexdigest(), raw))
-                result = subprocess.run(["node", "-e", js, str(module), str(root)], capture_output=True, text=True, encoding="utf-8", check=True)
+                result = subprocess.run(["node", "-e", js, str(module), str(root)], capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(project(data), json.loads(result.stdout))
 
     def test_proposal_history_and_archived_source(self):

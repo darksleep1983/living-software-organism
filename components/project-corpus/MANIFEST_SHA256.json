@@ -221,7 +221,7 @@
     "tests/test_bilingual_templates.py": "6fa6f6e1f9fac0d3f9adb452342b75ac6238b08b2a8631cc3e3e946e0a38d37d",
     "tests/test_cli.py": "6ac9f99c8779e6a0cf87ec224f33c0f5457a697dd222c25e93980c49f628f29f",
     "tests/test_context.py": "d7fc2f8b2e74d07e2dad49c5785561ffeff531a6ea793a99dff39345cd829e1f",
-    "tests/test_decision_contract.py": "f20fb2517ad167904bba90f27b9acdd008e5cdd179109a0da288bde88df8c522",
+    "tests/test_decision_contract.py": "7747bda95af2b9d1ddc83f8b058b70821d10df41cc1d12b4a2da5ef82076f1fb",
     "tests/test_discovery.py": "8467840a15fc98d44b2bd36a9cf14d76e590ea9ffb23c686bbe9661f541b619a",
     "tests/test_doctor.py": "17302df98f98f36d273eda81add2cb71568d75279b6082e70c98d3ebfedce5e5",
     "tests/test_filesystem_security_prototypes.py": "19e7b540666a015bece0a1179a32213e06e2b35d351ff9d22482da356a1afb20",
