@@ -114,3 +114,5 @@ The [architecture guide](docs/architecture.md) covers LSO v0.1–v0.7 and the ex
 ## License
 
 Living Software Organism uses the [MIT License](LICENSE). Project Corpus retains its own MIT license and attribution. See [licensing details](LICENSING.md).
+
+[Structured decisions](docs/decisions.md) · [HANDOFF](components/project-corpus/docs/handoff.md)

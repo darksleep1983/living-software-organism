@@ -8,7 +8,7 @@ from .trust import TrustGrant
 
 RUNTIME_HARD_LIMITS = frozenset({
     "corpus.read", "corpus.stat", "corpus.search", "corpus.timeline", "corpus.context", "corpus.validate", "migration.plan",
-    "migration.apply", "state.update", "task.create", "report.create",
+    "migration.apply", "state.update", "task.create", "report.create", "handoff.close", "handoff.checkpoint",
     "audit.read", "mcp.stdio", "git.status", "git.diff",
 })
 DIAGNOSTIC_CAPABILITIES = frozenset({"corpus.validate"})

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-rc.10 — 2026-12-16
+
+- Adds a bounded read-only projection of owner-selected structured decisions with provenance, explicit supersession history, proposals and conflict reporting. Comparisons are literal and do not resolve conflicts.
+- Adds optional Project Corpus START, checkpoint, CLOSE and archive verification with explicit capability grants, source hashes and checked archival of previous HANDOFF bytes.
+- Checkpoint and CLOSE use cooperative locking; the HANDOFF archive is not a full project backup. Restoration remains separately authorized.
+- LSO architecture remains v0.1-v0.7; Project Corpus remains independently usable, Protocol 2.0, optional Runtime 2.2.0.
+
 ## 0.1.0-rc.9 — 2026-12-15
 
 Release candidate 0.1.0-rc.9. This entry describes the candidate prepared from the previous 0.1.0-rc.8 tree; publication is a separate owner-controlled step.

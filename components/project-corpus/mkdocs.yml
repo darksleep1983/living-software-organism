@@ -37,6 +37,8 @@ nav:
       - Context Intelligence: runtime/context.md
       - Doctor: runtime/doctor.md
       - Transactions: runtime/transactions.md
+      - HANDOFF: handoff.md
+      - HANDOFF (RU): handoff.ru.md
       - Stdio MCP: runtime/stdio-mcp.md
   - Security: security.md
   - Migration: migration/v1-read-only-planner.md

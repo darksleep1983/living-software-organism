@@ -114,3 +114,5 @@ node components/organism/examples/productization-demo.js
 ## Лицензия
 
 Living Software Organism распространяется по [лицензии MIT](LICENSE). У Project Corpus сохраняются собственная лицензия MIT и сведения об авторстве. [Подробности](LICENSING.md).
+
+[Структурированные решения](docs/decisions.ru.md) · [HANDOFF](components/project-corpus/docs/handoff.ru.md)

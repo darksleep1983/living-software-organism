@@ -347,9 +347,43 @@ def _cmd_context(args: argparse.Namespace) -> object:
     return evaluate_dataset(corpus, _scoped_json(args.root, args.dataset))
 
 
+def _cmd_handoff(args: argparse.Namespace) -> object:
+    from . import handoff
+    root = Path(args.root).absolute()
+    trust = _trust(args)[1]
+    if args.handoff_command == "start":
+        return handoff.inspect(root, args.project_id, args.source, trust)
+    if args.handoff_command in {"checkpoint", "close"}:
+        return handoff.close(root, args.project_id, args.source, args.expected_sha256,
+                             args.authorize_project, args.authorize_operation, trust, args.decision_source, lambda: _trust(args)[1])
+    handoff.identity(root, args.project_id)
+    with open_native_backend(root) as backend:
+        refs = []
+        handoff.read_authorize(backend, root, args.project_id, trust, refs, require_archive=True)
+        if "handoff-archive" in backend.directory_entries(".project-corpus"):
+            refs.extend(handoff.ARCHIVE + "/" + name for name in backend.directory_entries(handoff.ARCHIVE) if name != "writer.lock")
+        handoff.read_authorize(backend, root, args.project_id, trust, refs)
+        return handoff.verify(backend, args.project_id)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="project-corpus")
     commands = parser.add_subparsers(dest="command", required=True)
+
+    handoff_group = commands.add_parser("handoff").add_subparsers(dest="handoff_command", required=True)
+    for name in ("start", "checkpoint", "close", "verify"):
+        command = handoff_group.add_parser(name)
+        command.add_argument("root")
+        command.add_argument("--project-id", required=True)
+        command.add_argument("--trust", required=True)
+        if name != "verify":
+            command.add_argument("--source", action="append", required=True, help="project-relative path=sha256")
+        if name in ("close", "checkpoint"):
+            command.add_argument("--expected-sha256", required=True, help="existing HANDOFF SHA-256 or ABSENT")
+            command.add_argument("--decision-source", action="append", default=[])
+            command.add_argument("--authorize-project", required=True)
+            command.add_argument("--authorize-operation", choices=(name,), required=True)
+        command.set_defaults(handler=_cmd_handoff)
 
     command = commands.add_parser("doctor")
     command.add_argument("root")

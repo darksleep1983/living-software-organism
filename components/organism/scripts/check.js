@@ -17,7 +17,7 @@ walk(root);
 const relOf = full => path.relative(root, full).split(path.sep).join('/');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json')));
 assert.equal(packageJson.name, 'living-software-organism');
-assert(packageJson.private === true && packageJson.version === '0.1.0-rc.9' && packageJson.license === 'MIT');
+assert(packageJson.private === true && packageJson.version === '0.1.0-rc.10' && packageJson.license === 'MIT');
 assert(packageJson.bin && packageJson.bin.lso === 'cli.js');
 assert(!packageJson.dependencies && !packageJson.devDependencies);
 for (const area of ['cli.js', 'experimental', 'lib', 'schemas', 'src', 'templates']) {

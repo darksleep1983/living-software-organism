@@ -67,6 +67,7 @@ function help() {
     '  workspace map [root]                     Print a standalone HTML map to stdout',
     '',
     'Agent and recovery evidence:',
+    '  decisions ROOT PATH=SHA256 ...          Read-only structured decision projection',
     '  context [path] --json                    Bounded agent handoff pointers and evidence',
     '  recover plan [path] [--json]             Deterministic recovery evidence plan',
     '  recover deps [path] [--json]             Declared recovery dependencies',

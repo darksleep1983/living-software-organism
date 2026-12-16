@@ -5,7 +5,7 @@ const {fileHash, sha, demand} = require('./shared');
 const {parseMetadata} = require('./corpus-metadata');
 function scalar(text, key) { const match = text.match(new RegExp('^' + key + '\\s*=\\s*"([^"]+)"', 'm')); return match ? match[1] : null; }
 function projectCorpusAdapter() {
-  return Object.freeze({kind: 'project-corpus-v2-reference', read(ctx) {
+  return Object.freeze({kind: 'project-corpus-v2-reference', decisions(ctx, refs) { return require('./decision-projection').decisions(ctx.root, refs); }, read(ctx) {
     const sources = [];
     const read = (id, ref) => {
       const file = confined(ctx.root, ref, true);

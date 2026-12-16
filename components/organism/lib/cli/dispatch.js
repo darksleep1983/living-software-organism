@@ -27,6 +27,7 @@ function execute(argv) {
     return 0;
   }
   const command = args.shift();
+  if (command === 'decisions') return require('./commands/decisions').run(args);
   if (command === 'workspace') return workspaceCommand(args, opt);
   if (command === 'init') {
     const result = init(resolveRoot(args[0]), opt);

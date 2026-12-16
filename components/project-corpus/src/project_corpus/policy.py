@@ -22,12 +22,12 @@ PROFILE_CAPABILITIES = {
     }),
     "SAFE_EDIT": frozenset({
         "corpus.read", "corpus.stat", "corpus.search", "corpus.timeline", "corpus.context", "corpus.validate", "migration.plan",
-        "state.update", "task.create", "report.create", "audit.read",
+        "state.update", "task.create", "report.create", "handoff.close", "handoff.checkpoint", "audit.read",
         "git.status", "git.diff", "mcp.stdio",
     }),
     "MAINTAINER": frozenset({
         "corpus.read", "corpus.stat", "corpus.search", "corpus.timeline", "corpus.context", "corpus.validate", "migration.plan",
-        "migration.apply", "state.update", "task.create", "report.create",
+        "migration.apply", "state.update", "task.create", "report.create", "handoff.close", "handoff.checkpoint",
         "audit.read", "mcp.stdio", "git.status", "git.diff",
     }),
 }

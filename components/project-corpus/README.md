@@ -128,3 +128,5 @@ on the [support page](SUPPORT.md); they provide no additional rights or guarante
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+[HANDOFF and checkpoint](docs/handoff.md)

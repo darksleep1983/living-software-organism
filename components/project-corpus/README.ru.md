@@ -131,3 +131,5 @@ Project Corpus распространяется бесплатно по лице
 ## Лицензия
 
 MIT. См. [LICENSE](LICENSE).
+
+[HANDOFF и checkpoint](docs/handoff.ru.md)
