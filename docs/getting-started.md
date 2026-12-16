@@ -102,7 +102,7 @@ The full check runs the bundled Project Corpus tests with Python 3.11 or newer. 
 
 ## Version and safety boundaries
 
-Package version is `0.1.0-rc.10`. Accepted LSO architecture remains v0.1-v0.7. Experimental Organ Systems remain unversioned. Project Corpus remains Protocol 2.0 with optional Runtime 2.2.0.
+Package version is `0.1.0-rc.11`. Accepted LSO architecture remains v0.1-v0.7. Experimental Organ Systems remain unversioned. Project Corpus remains Protocol 2.0 with optional Runtime 2.2.0.
 
 LSO does not autonomously repair, execute arbitrary shell commands, poll in the background, delete project files, perform live restore, switch providers, spend money or publish. `doctor` never fetches from the network.
 

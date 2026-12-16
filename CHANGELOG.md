@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-rc.11 — 2026-12-16
+
+- The optional Project Corpus Python runtime now checks selected inputs at `handoff start`. Existing commands keep their previous output.
+- `--projection` verifies decision files against a pinned catalog and their original sources. Missing, unexpected, altered or conflicting records stop the check.
+- `--view` checks a reviewed workspace snapshot against the root HANDOFF and required project files. Changes trigger REVIEW. The command never refreshes the snapshot automatically.
+- `--compact` keeps paths, the HANDOFF hash and review findings while omitting individual source hashes. The checks use existing permissions and reject unsafe paths, including directory links and Windows junctions.
+
+[Examples and exit codes](docs/start-checks.md)
+
 ## 0.1.0-rc.10 — 2026-12-16
 
 - Adds a bounded read-only projection of owner-selected structured decisions with provenance, explicit supersession history, proposals and conflict reporting. Comparisons are literal and do not resolve conflicts.

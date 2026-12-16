@@ -40,7 +40,7 @@ assert(rootPackage.scripts.demo && rootPackage.scripts['test:source']);
 
 const organismPackage = JSON.parse(fs.readFileSync(path.join(organism, 'package.json'), 'utf8'));
 assert.equal(organismPackage.name, 'living-software-organism');
-assert.equal(organismPackage.version, '0.1.0-rc.10');
+assert.equal(organismPackage.version, '0.1.0-rc.11');
 assert.equal(organismPackage.private, true);
 assert.equal(organismPackage.bin.lso, 'cli.js');
 assert.equal(organismPackage.license, 'MIT');

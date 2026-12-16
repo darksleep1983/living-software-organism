@@ -127,7 +127,6 @@ class NativePathBackendTests(unittest.TestCase):
             result = subprocess.run(
                 ["icacls.exe", str(target), "/inheritance:d"],
                 capture_output=True,
-                text=True,
             )
             if result.returncode:
                 self.skipTest("custom DACL fixture unavailable")
@@ -233,7 +232,6 @@ class NativePathBackendTests(unittest.TestCase):
             result = subprocess.run(
                 ["cmd.exe", "/d", "/c", "mklink", "/J", str(link), str(self.outside)],
                 capture_output=True,
-                text=True,
             )
             if result.returncode:
                 self.skipTest("junction creation unavailable")

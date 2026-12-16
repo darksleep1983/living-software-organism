@@ -95,6 +95,6 @@ Codex, Claude, Gemini, OpenHands и другие агенты использую
 
 LSO не чинит автоматически, не dispatch'ит работу, не запускает произвольный shell, не работает демоном, не удаляет файлы, не восстанавливает live state, не переключает провайдеров, не списывает деньги и не публикует. `origin verify` - единственный явный сетевой verifier CLI.
 
-Пакет `0.1.0-rc.10` остаётся prerelease. Архитектура остаётся v0.1-v0.7, experimental Organ Systems без версии, Project Corpus Protocol 2.0 с optional Runtime 2.2.0.
+Пакет `0.1.0-rc.11` остаётся prerelease. Архитектура остаётся v0.1-v0.7, experimental Organ Systems без версии, Project Corpus Protocol 2.0 с optional Runtime 2.2.0.
 
 См. [начало работы](getting-started.ru.md), [архитектуру](architecture.md), [безопасность](../components/organism/docs/safety.md) и [восстановление](../components/organism/docs/recovery.md).

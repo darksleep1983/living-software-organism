@@ -352,7 +352,11 @@ def _cmd_handoff(args: argparse.Namespace) -> object:
     root = Path(args.root).absolute()
     trust = _trust(args)[1]
     if args.handoff_command == "start":
-        return handoff.inspect(root, args.project_id, args.source, trust)
+        result = handoff.inspect(root, args.project_id, args.source, trust,
+                                 view=args.view, projection=args.projection, compact=args.compact)
+        if not result["ok"]:
+            args.result_exit_code = 1
+        return result
     if args.handoff_command in {"checkpoint", "close"}:
         return handoff.close(root, args.project_id, args.source, args.expected_sha256,
                              args.authorize_project, args.authorize_operation, trust, args.decision_source, lambda: _trust(args)[1])
@@ -376,6 +380,10 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("root")
         command.add_argument("--project-id", required=True)
         command.add_argument("--trust", required=True)
+        if name == "start":
+            command.add_argument("--view", help="reviewed baseline path listed in --source")
+            command.add_argument("--projection", help="decision catalog path listed in --source")
+            command.add_argument("--compact", action="store_true", help="omit individual verified source hashes")
         if name != "verify":
             command.add_argument("--source", action="append", required=True, help="project-relative path=sha256")
         if name in ("close", "checkpoint"):

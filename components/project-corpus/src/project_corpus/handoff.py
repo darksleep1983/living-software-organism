@@ -94,9 +94,10 @@ def read_authorize(backend, root, project_id, trust, refs, require_archive=False
         raise PermissionError("ARCHIVE_READ_SCOPE_REQUIRED")
     if any(not path_matches_scopes(ref, policy.read_scopes) for ref in refs):
         raise PermissionError("READ_SCOPE_DENIED")
+    return policy
 
 
-def inspect(root, project_id, specifications, trust):
+def inspect(root, project_id, specifications, trust, *, view=None, projection=None, compact=False):
     identity(root, project_id)
     with open_native_backend(root) as backend:
         read_authorize(backend, root, project_id, trust, [TARGET] + [x.rpartition("=")[0] for x in specifications])
@@ -110,9 +111,39 @@ def inspect(root, project_id, specifications, trust):
             lines = raw.decode("utf-8").splitlines()
             if len(lines) > 4 and lines[4] in ("Mode: close", "Mode: checkpoint"):
                 mode = lines[4][6:]
-        return {"ok": True, "project_id": project_id,
-                "sources": [{"path": p, "sha256": h} for p, h, _ in data],
-                "handoff_sha256": target.sha256 if target else "ABSENT", "mode": mode}
+        result = {"ok": True, "project_id": project_id,
+                  "handoff_sha256": target.sha256 if target else "ABSENT", "mode": mode}
+        if compact:
+            result["source_paths"] = [p for p, _, _ in data]
+        else:
+            result["sources"] = [{"path": p, "sha256": h} for p, h, _ in data]
+
+        # Both contracts must be pinned inputs, never discovered from an untrusted tree.
+        inputs = {path: raw for path, _, raw in data}
+        if any(ref is not None and ref not in inputs for ref in (projection, view)):
+            raise ValueError("CHECK_SOURCE_NOT_PINNED")
+
+        def authorize(refs):
+            policy = read_authorize(backend, root, project_id, trust, refs)
+            for ref in refs:
+                if ref.endswith("/**") and not any(
+                    scope.endswith("/**") and ref.startswith(scope[:-2])
+                    for scope in policy.read_scopes
+                ):
+                    raise PermissionError("DIRECTORY_READ_SCOPE_REQUIRED")
+
+        if projection is not None:
+            from .projection import verify_projection
+            result["projection"] = verify_projection(backend, inputs[projection], authorize)
+            result["ok"] = result["projection"]["ok"]
+        if view is not None:
+            from .freshness import verify_view
+            status = verify_view(backend, inputs[view], result["handoff_sha256"], authorize)
+            result["view"] = status
+            result["ok"] = result["ok"] and status["status"] == "CURRENT"
+        if (projection is not None or view is not None) and backend.stat_optional(TARGET) != target:
+            raise ValueError("HANDOFF_CHANGED")
+        return result
 
 
 

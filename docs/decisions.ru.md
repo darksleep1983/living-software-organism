@@ -36,3 +36,5 @@ node components/organism/cli.js decisions /absolute/project decisions/database.m
 ```
 
 Порядок использования в checkpoint и CLOSE описан в [HANDOFF](../components/project-corpus/docs/handoff.ru.md).
+
+[Дополнительные проверки START](start-checks.ru.md)

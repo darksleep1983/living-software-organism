@@ -36,3 +36,5 @@ node components/organism/cli.js decisions /absolute/project decisions/database.m
 ```
 
 See [HANDOFF](../components/project-corpus/docs/handoff.md) for using decisions in checkpoint and CLOSE.
+
+[Optional START checks](start-checks.md)
